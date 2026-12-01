@@ -57,6 +57,11 @@ Edition 2026-11-30 ran 17 models, one episode each. The table is in
 with the real one, is in `runs/2026-11-30/gallery.png`. Read the known
 limits below before quoting any of it.
 
+Edition 2026-12-01 is one episode only: DeepSeek V4 Pro, the model
+that delivered no mesh, run again on the fixed sandbox. build123d
+imported this time, and it still used all 30 turns without saving a
+`benchy.stl`, so it scores 0 again.
+
 To rebuild the gallery for an edition:
 
 ```bash
