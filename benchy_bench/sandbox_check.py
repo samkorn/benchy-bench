@@ -1,20 +1,21 @@
 """Check the sandbox the way a run will use it, without calling a model.
 
-Starts one real sandbox from the same compose file a run uses, then:
-runs sandbox/check_tools.py inside it (every tool the task statement
-promises must build a small part), and confirms the network is off. No
-OpenRouter credit is spent. Run it before every edition and after any
-change to sandbox/.
+Starts one real sandbox from the same compose file a run uses, then runs
+`sandbox/check_tools.py` inside it (every tool the task statement
+promises must build a small part) and confirms the network is off. No
+OpenRouter credit is spent. Run it once after setting up, before every
+edition, and after any change to `sandbox/`.
+
+The first run builds the sandbox image, which takes a few minutes; later
+runs reuse it.
 
 Usage:
-    python -m benchy_bench.sandbox_check
-    python -m benchy_bench.sandbox_check --sandbox docker
+    benchy-bench check-sandbox
+    benchy-bench check-sandbox --sandbox docker
 """
 
 import argparse
-import os
 import sys
-from pathlib import Path
 
 from inspect_ai import Task, task
 from inspect_ai import eval as inspect_eval
@@ -22,13 +23,15 @@ from inspect_ai.dataset import Sample
 from inspect_ai.solver import Generate, TaskState, solver
 from inspect_ai.util import sandbox, store
 
-ROOT = Path(__file__).resolve().parent.parent
-COMPOSE_PATH = ROOT / 'sandbox' / 'compose.yaml'
-LOG_DIR = ROOT / 'runs' / 'sandbox-check'
+from benchy_bench.config import (
+    COMPOSE_PATH,
+    RUNS_DIR,
+    SANDBOX_TYPES,
+    prepare_environment,
+)
+
+LOG_DIR = RUNS_DIR / 'sandbox-check'
 CHECK_PATH = '/opt/sandbox/check_tools.py'
-# Same reason as in benchy_bench.sweep: the sandbox plug-in needs the 1.5
-# Modal client, which predates the newest image builder.
-MODAL_IMAGE_BUILDER = '2025.06'
 
 NETWORK_PROBE = """\
 import urllib.request
@@ -40,15 +43,20 @@ except Exception as error:
 """
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+def main(argv: list[str] | None = None) -> None:
+    """Check the sandbox's tools and that its network is off."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench check-sandbox',
+        description=main.__doc__
+    )
     parser.add_argument(
         '--sandbox',
         default='modal',
-        choices=('modal', 'docker')
+        choices=SANDBOX_TYPES,
+        help="where the sandbox runs (default: modal)"
     )
-    args = parser.parse_args()
-    os.environ.setdefault('MODAL_IMAGE_BUILDER_VERSION', MODAL_IMAGE_BUILDER)
+    args = parser.parse_args(argv)
+    prepare_environment()
 
     logs = inspect_eval(
         sandbox_check(args.sandbox),
@@ -78,6 +86,7 @@ def main() -> None:
 
 @task
 def sandbox_check(sandbox_type: str = 'modal') -> Task:
+    """An Inspect task that only exercises the sandbox; no model is used."""
     return Task(
         dataset=[Sample(id='tools', input="Check the sandbox's tools.")],
         solver=run_checks(),
@@ -87,7 +96,10 @@ def sandbox_check(sandbox_type: str = 'modal') -> Task:
 
 @solver
 def run_checks():
+    """Run the tool check and the network probe inside the sandbox."""
+
     async def solve(state: TaskState, generate: Generate) -> TaskState:
+        """Record what the two checks printed and how they exited."""
         record = store()
         tools = await sandbox().exec(['python', CHECK_PATH], timeout=900)
         record.set('tools_exit', tools.returncode)

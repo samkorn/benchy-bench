@@ -1,7 +1,9 @@
 """Read the OpenRouter key's usage, the one source of truth for spend.
 
-Runs are sequential, so the change in the key's usage across an episode
-is exactly what that episode cost, with no price table to maintain.
+Episodes run one at a time, so the change in the key's usage across an
+episode is what that episode cost, with no price table to maintain.
+This only holds if nothing else is using the same key during a sweep, so
+give benchy-bench a key of its own.
 """
 
 import os
@@ -9,11 +11,17 @@ import time
 
 import httpx
 
+from benchy_bench.config import API_KEY_NAME
+
 KEY_URL = 'https://openrouter.ai/api/v1/key'
 
 
 def key_status() -> dict:
-    """Usage and remaining limit of the key, in dollars."""
+    """Usage and remaining limit of the key, in dollars.
+
+    Raises:
+        RuntimeError: If OpenRouter cannot be reached after five tries.
+    """
     for attempt in range(5):
         try:
             reply = httpx.get(KEY_URL, headers=auth_headers(), timeout=30)
@@ -25,6 +33,7 @@ def key_status() -> dict:
 
 
 def credit_left() -> float:
+    """Dollars left under the key's limit; infinite if it has no limit."""
     remaining = key_status().get('limit_remaining')
     return float('inf') if remaining is None else float(remaining)
 
@@ -41,4 +50,5 @@ async def usage_now() -> float | None:
 
 
 def auth_headers() -> dict[str, str]:
-    return {'Authorization': f"Bearer {os.environ['OPENROUTER_API_KEY']}"}
+    """The header that authenticates a request with the OpenRouter key."""
+    return {'Authorization': f"Bearer {os.environ[API_KEY_NAME]}"}

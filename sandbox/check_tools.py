@@ -1,9 +1,9 @@
 """Prove that every tool the task statement promises works in this image.
 
 Runs while the image is built, so a broken tool fails the build, and
-again inside a live sandbox with networking off (see
-benchy_bench.sandbox_check). Each CAD tool builds the same small part, a
-block with a hole through it, writes it as STL and reads it back.
+again inside a live sandbox with networking off. Each CAD tool builds
+the same small part, a block with a hole through it, writes it as STL
+and reads it back.
 
 Usage:
     python check_tools.py
@@ -30,6 +30,7 @@ difference() {
 
 
 def main() -> None:
+    """Run every check, report each one, and exit 1 if any failed."""
     checks = (
         ('build123d', check_build123d),
         ('cadquery', check_cadquery),
@@ -60,6 +61,7 @@ def main() -> None:
 # --- CAD tools -----------------------------------------------------------
 
 def check_build123d(folder: Path) -> str:
+    """Build the part with build123d and export it."""
     from build123d import Box, Cylinder, export_stl
 
     part = Box(*BLOCK_MM) - Cylinder(HOLE_RADIUS_MM, BLOCK_MM[2])
@@ -69,6 +71,7 @@ def check_build123d(folder: Path) -> str:
 
 
 def check_cadquery(folder: Path) -> str:
+    """Build the part with CadQuery and export it."""
     import cadquery
 
     part = cadquery.Workplane('XY') \
@@ -82,6 +85,7 @@ def check_cadquery(folder: Path) -> str:
 
 
 def check_openscad(folder: Path) -> str:
+    """Build the part with the OpenSCAD command line."""
     source, path = folder / 'part.scad', folder / 'openscad.stl'
     source.write_text(SCAD_SOURCE)
     subprocess.run(
@@ -121,6 +125,7 @@ def confirm_part(path: Path) -> str:
 # --- Libraries -----------------------------------------------------------
 
 def check_numpy(folder: Path) -> str:
+    """Import numpy and do one calculation."""
     import numpy
 
     assert numpy.linalg.det(numpy.eye(3)) == 1.0, "numpy gave a wrong answer"
@@ -128,6 +133,7 @@ def check_numpy(folder: Path) -> str:
 
 
 def check_scipy(folder: Path) -> str:
+    """Import scipy and make one nearest-neighbour query."""
     from scipy.spatial import cKDTree
 
     gap, _ = cKDTree([[0.0, 0.0, 0.0]]).query([[3.0, 4.0, 0.0]])
@@ -136,6 +142,7 @@ def check_scipy(folder: Path) -> str:
 
 
 def check_trimesh(folder: Path) -> str:
+    """Import trimesh and make a box."""
     import trimesh
 
     box = trimesh.creation.box(extents=BLOCK_MM)
@@ -144,6 +151,7 @@ def check_trimesh(folder: Path) -> str:
 
 
 def check_shapely(folder: Path) -> str:
+    """Import shapely and measure a rectangle."""
     from shapely.geometry import box
 
     assert box(0, 0, 2, 3).area == 6.0, "shapely gave a wrong answer"
@@ -151,6 +159,7 @@ def check_shapely(folder: Path) -> str:
 
 
 def check_manifold3d(folder: Path) -> str:
+    """Import manifold3d and measure a cube."""
     import manifold3d
 
     cube = manifold3d.Manifold.cube([2.0, 2.0, 2.0])
@@ -159,6 +168,7 @@ def check_manifold3d(folder: Path) -> str:
 
 
 def check_numpy_stl(folder: Path) -> str:
+    """Import numpy-stl."""
     from stl import mesh
 
     assert hasattr(mesh, 'Mesh'), "numpy-stl has no Mesh class"

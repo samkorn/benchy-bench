@@ -2,14 +2,14 @@
 
 Top row: the submission, coloured by its signed distance to the real
 Benchy. Bottom row: the real Benchy, coloured by its signed distance to
-the submission. The submission is seated and oriented exactly as the
-scorer does it, so the picture shows what was scored.
+the submission. The submission is seated and posed exactly as the scorer
+does it, so the picture shows what was scored.
 
 Usage:
-    python -m benchy_bench.heatmap SUBMISSION.stl OUT.png "Title"
+    benchy-bench heatmap SUBMISSION.stl OUT.png --title "Model name"
 """
 
-import sys
+import argparse
 from pathlib import Path
 
 import pyvista as pv
@@ -38,14 +38,25 @@ DIVERGING = LinearSegmentedColormap.from_list(
 )
 
 
-def main() -> None:
-    mesh_path, image_path = Path(sys.argv[1]), Path(sys.argv[2])
-    title = sys.argv[3] if len(sys.argv) > 3 else mesh_path.stem
-    render_heatmap(mesh_path, image_path, title)
-    print(f"Wrote {image_path}")
+def main(argv: list[str] | None = None) -> None:
+    """Draw where a mesh and the reference 3DBenchy disagree."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench heatmap',
+        description=main.__doc__
+    )
+    parser.add_argument('mesh', type=Path, help="mesh file to compare")
+    parser.add_argument('image', type=Path, help="PNG file to write")
+    parser.add_argument(
+        '--title',
+        help="name shown on the picture (default: the mesh's file name)"
+    )
+    args = parser.parse_args(argv)
+    render_heatmap(args.mesh, args.image, args.title or args.mesh.stem)
+    print(f"Wrote {args.image}")
 
 
 def render_heatmap(mesh_path: Path, image_path: Path, title: str) -> None:
+    """Write the two-row deviation picture for one mesh."""
     ref = load_reference()
     submission, _, _ = best_orientation(
         load_submission(mesh_path),

@@ -1,0 +1,53 @@
+{
+  "slug": "claude-opus-5.5",
+  "label": "Claude Opus 5.5",
+  "model": "anthropic/claude-opus-5.5",
+  "provider": "anthropic",
+  "effort": "max",
+  "vision": true,
+  "max_output": 128000,
+  "note": "",
+  "repeat": 1,
+  "status": "scored",
+  "index": 37.6,
+  "task_version": "0.1.0",
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T02:42:40",
+  "log": "runs/2026-11-30/claude-opus-5.5/run-01/logs/2026-12-01T07-42-40-00-00_benchy_ToQp6kUvgThrouNGuiqyAG.eval",
+  "eval_status": "success",
+  "turns": 19,
+  "ended": "submitted",
+  "spend_seen_usd": 2.6044,
+  "tokens": {
+    "input": 11500,
+    "output": 90755,
+    "reasoning": 81933,
+    "cache_read": 1367990,
+    "cache_write": 111487
+  },
+  "explanation": "index 37.6 (geometry 46, silhouette 14, regions 39)",
+  "valid": true,
+  "components": {
+    "geometry": 0.4627891426579818,
+    "silhouette": 0.13816038367492228,
+    "regions": 0.3897761660697132,
+    "f1": 0.373934356352731,
+    "iou": 0.2574730472162567,
+    "chamfer": 0.7569600244049579
+  },
+  "problems": [],
+  "best_fit_index": 40.44,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 21.7,
+  "cost_usd": 2.6921,
+  "turned": false,
+  "index_as_submitted": 37.6,
+  "scorer_version": "0.2.0"
+}

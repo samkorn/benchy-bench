@@ -1,24 +1,25 @@
 """Tile every model's Benchy from one edition into a single picture.
 
 The real 3DBenchy comes first, then the models from best to worst, each
-shown from the same viewpoint by the same renderer.
+shown from the same viewpoint by the same renderer. A model with several
+runs is shown by the run whose index is closest to its mean.
 
 Usage:
-    python -m benchy_bench.gallery --edition 2026-11-30
+    benchy-bench gallery --edition 2026-11-30
 """
 
 import argparse
-import json
 import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from benchy_bench.config import edition_dir
 from benchy_bench.rendering import render_views
+from benchy_bench.report import load_episodes, run_dir_for, summarise
 from benchy_bench.scoring import REF_PATH
 
-ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = ROOT / 'runs'
+# Arial on macOS; elsewhere Pillow's built-in font is used instead.
 FONT_PATH = '/System/Library/Fonts/Supplemental/Arial.ttf'
 
 COLUMNS = 3
@@ -33,24 +34,24 @@ MUTED = '#898781'
 EMPTY = '#e1e0d9'
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+def main(argv: list[str] | None = None) -> None:
+    """Tile every model's boat from an edition into one picture."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench gallery',
+        description=main.__doc__
+    )
     parser.add_argument('--edition', required=True)
-    args = parser.parse_args()
-    edition_dir = RUNS_DIR / args.edition
-    path = build_gallery(edition_dir)
+    args = parser.parse_args(argv)
+    path = build_gallery(edition_dir(args.edition))
     print(f"Wrote {path}")
 
 
-def build_gallery(edition_dir: Path) -> Path:
+def build_gallery(folder: Path) -> Path:
+    """Write `gallery.png` for an edition and return its path."""
     tiles = [reference_tile()]
-    for place, row in enumerate(ranked_results(edition_dir), start=1):
-        picture = edition_dir / row['slug'] / 'submission.png'
-        title = f"{place}. {row['label']}"
-        if row.get('index') and picture.exists():
-            tiles.append(tile(view_of(picture), title, f"{row['index']:.1f}"))
-        else:
-            tiles.append(tile(None, title, "0.0  (no mesh delivered)"))
+    models = summarise(load_episodes(folder))
+    for place, model in enumerate(models, start=1):
+        tiles.append(model_tile(folder, place, model))
 
     rows = -(-len(tiles) // COLUMNS)
     cell_w = TILE_SIZE[0] + GAP
@@ -66,47 +67,61 @@ def build_gallery(edition_dir: Path) -> Path:
             GAP + (number // COLUMNS) * cell_h
         )
         sheet.paste(picture, corner)
-    path = edition_dir / 'gallery.png'
+    path = folder / 'gallery.png'
     sheet.save(path)
     return path
 
 
-def ranked_results(edition_dir: Path) -> list[dict]:
-    rows = [
-        json.loads(path.read_text())
-        for path in edition_dir.glob('*/result.json')
-    ]
-    scored = [row for row in rows if row['status'] == 'scored']
-    return sorted(scored, key=lambda row: -(row['index'] or 0.0))
-
-
 def reference_tile() -> Image.Image:
-    with tempfile.TemporaryDirectory() as folder:
-        picture = Path(folder) / 'reference.png'
+    """The tile for the real 3DBenchy, drawn by the same renderer."""
+    with tempfile.TemporaryDirectory() as scratch:
+        picture = Path(scratch) / 'reference.png'
         render_views(REF_PATH, picture)
-        return tile(view_of(picture), "The real 3DBenchy", "100")
+        return tile(view_of(picture), "The real 3DBenchy", "Index 100")
+
+
+def model_tile(folder: Path, place: int, model: dict) -> Image.Image:
+    """The tile for one model: its representative run and its score."""
+    run_dir = run_dir_for(folder, model['slug'], model['representative_run'])
+    picture = run_dir / 'submission.png'
+    title = f"{place}. {model['label']}"
+    view = view_of(picture) if picture.exists() else None
+    return tile(view, title, score_text(model, shown=view is not None))
+
+
+def score_text(model: dict, shown: bool) -> str:
+    """The line under a model's name: its index, spread and run count."""
+    text = f"Index {model['index']:.1f}"
+    if model['index_std'] is not None:
+        text += f" ±{model['index_std']:.1f} over {model['runs']} runs"
+    if not shown:
+        text += "  (no mesh delivered)"
+    return text
 
 
 def view_of(picture: Path) -> Image.Image:
+    """Cut the bow-and-port view out of a four-view render."""
     with Image.open(picture) as image:
         return image.convert('RGB').crop(VIEW_BOX).resize(TILE_SIZE)
 
 
 def tile(view: Image.Image | None, title: str, score: str) -> Image.Image:
     """One picture with its name and score underneath."""
-    card = Image.new('RGB', (TILE_SIZE[0], TILE_SIZE[1] + LABEL_HEIGHT), PAPER)
+    size = (TILE_SIZE[0], TILE_SIZE[1] + LABEL_HEIGHT)
+    card = Image.new('RGB', size, PAPER)
     card.paste(view or Image.new('RGB', TILE_SIZE, EMPTY), (0, 0))
     pen = ImageDraw.Draw(card)
     pen.text((6, TILE_SIZE[1] + 4), title, fill=INK, font=font(17))
-    pen.text((6, TILE_SIZE[1] + 25), f"Index {score}", fill=MUTED, font=font(14))
+    pen.text((6, TILE_SIZE[1] + 25), score, fill=MUTED, font=font(14))
     return card
 
 
 def font(size: int) -> ImageFont.ImageFont:
+    """The label font at a given size, with a fallback off macOS."""
     try:
         return ImageFont.truetype(FONT_PATH, size)
     except OSError:
-        return ImageFont.load_default()
+        return ImageFont.load_default(size)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,53 @@
+{
+  "slug": "gemini-4-hydrogen",
+  "label": "Gemini 4 Hydrogen",
+  "model": "google/gemini-4-hydrogen",
+  "provider": "google-vertex/global",
+  "effort": "xhigh",
+  "vision": true,
+  "max_output": 128000,
+  "note": "",
+  "repeat": 1,
+  "status": "scored",
+  "index": 50.98,
+  "task_version": "0.1.0",
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T03:24:40",
+  "log": "runs/2026-11-30/gemini-4-hydrogen/run-01/logs/2026-12-01T08-24-40-00-00_benchy_BpMzNLvMbtKFUjW6qFCC9x.eval",
+  "eval_status": "success",
+  "turns": 21,
+  "ended": "submitted",
+  "spend_seen_usd": 1.5109,
+  "tokens": {
+    "input": 179937,
+    "output": 152208,
+    "reasoning": 93064,
+    "cache_read": 2057963,
+    "cache_write": 0
+  },
+  "explanation": "index 51.0 (geometry 56, silhouette 41, regions 49)",
+  "valid": true,
+  "components": {
+    "geometry": 0.5606338586145873,
+    "silhouette": 0.41259819045283025,
+    "regions": 0.490038598523091,
+    "f1": 0.4968946680252173,
+    "iou": 0.3530896889286239,
+    "chamfer": 0.8319172188899208
+  },
+  "problems": [],
+  "best_fit_index": 57.3,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 17.7,
+  "cost_usd": 1.5658,
+  "turned": false,
+  "index_as_submitted": 50.98,
+  "scorer_version": "0.2.0"
+}

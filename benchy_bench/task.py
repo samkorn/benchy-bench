@@ -4,11 +4,17 @@ One sample: build a 3DBenchy in CAD, in a sandbox with no network, and
 leave the mesh at a fixed path. Every model gets the same minimal loop,
 the same tools and the same budget; the score is the geometric index
 from benchy_bench.scoring.
+
+Everything a model is told lives in this file: the system prompt, the
+task statement and the tools' descriptions. Changing any of it, the
+budget or the sandbox image changes the task, so bump TASK_VERSION when
+you do. docs/task.md explains the design.
 """
 
 import asyncio
 import base64
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -33,14 +39,17 @@ from inspect_ai.tool import (
 )
 from inspect_ai.util import sandbox, store
 
+from benchy_bench.config import COMPOSE_PATH, ROOT, from_root
 from benchy_bench.credit import usage_now
 
-ROOT = Path(__file__).resolve().parent.parent
-COMPOSE_PATH = ROOT / 'sandbox' / 'compose.yaml'
 OUT_DIR = '/home/agent/out'
 MESH_PATH = f'{OUT_DIR}/benchy.stl'
 
-TASK_VERSION = '0.1.0'
+# 0.1.0: edition 2026-11-30. build123d could not be imported in the
+#        sandbox, although the task statement promised it.
+# 0.2.0: sandbox packages pinned and build123d working. Scores are not
+#        comparable with 0.1.0.
+TASK_VERSION = '0.2.0'
 MAX_TURNS = 30
 MINUTES = 150
 SPEND_CAP_USD = 10.0
@@ -113,6 +122,19 @@ def benchy(
     minutes: int = MINUTES,
     spend_cap: float = SPEND_CAP_USD
 ) -> Task:
+    """Build a 3DBenchy in CAD, from memory, and be scored on the mesh.
+
+    Args:
+        run_dir: Folder that receives the episode's renders, delivered
+            files and score. Relative paths are taken from the
+            repository root.
+        sandbox_type: Sandbox provider, `modal` or `docker`.
+        vision: Whether the model can be shown images. If not, the
+            `render` tool returns measurements only.
+        max_turns: Most responses the model may give.
+        minutes: Working-time limit for the episode.
+        spend_cap: Most the model's own inference may cost, in dollars.
+    """
     statement = TASK_STATEMENT.format(
         out_dir=OUT_DIR,
         mesh_path=MESH_PATH,
@@ -136,9 +158,15 @@ def benchy(
 
 @solver
 def cad_agent(run_dir: str, vision: bool, max_turns: int, spend_cap: float):
-    """A deliberately plain loop: generate, run the tools, repeat."""
+    """A deliberately plain loop: generate, run the tools, repeat.
+
+    The loop ends when the model calls `submit`, or when it runs out of
+    turns, spending allowance or context. The model is told when a
+    budget is running low. Nothing here is tuned to any one model.
+    """
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
+        """Run one episode and record how it ended."""
         tools = [
             bash(timeout=TOOL_TIMEOUT),
             python(timeout=TOOL_TIMEOUT),
@@ -229,8 +257,13 @@ def last_request_cost() -> float | None:
 
 @tool
 def render(run_dir: str, vision: bool):
-    """Host-side renderer for a mesh that lives in the sandbox."""
-    folder = Path(run_dir) / 'renders'
+    """Host-side renderer for a mesh that lives in the sandbox.
+
+    The mesh is copied out of the sandbox and drawn on the host, so every
+    model sees the same renderer. The docstring of `execute` below is the
+    tool description the model reads.
+    """
+    folder = from_root(run_dir) / 'renders'
     count = 0
 
     async def execute(path: str):
@@ -252,7 +285,7 @@ def render(run_dir: str, vision: bool):
         try:
             data = await sandbox().read_file(path, text=False)
         except Exception as error:
-            raise ToolError(f"Could not read {path}: {error}")
+            raise ToolError(f"Could not read {path}: {error}") from error
         mesh_file.write_bytes(data)
 
         code, out, err = await run_module(
@@ -279,6 +312,12 @@ def render(run_dir: str, vision: bool):
 
 @tool
 def submit():
+    """The tool a model calls to end its episode.
+
+    The docstring of `execute` below is the tool description the model
+    reads.
+    """
+
     async def execute() -> str:
         """Finish the task.
 
@@ -294,10 +333,16 @@ def submit():
 
 @scorer(metrics=[mean()])
 def benchy_index(run_dir: str):
-    """Pull the deliverables out of the sandbox and score the mesh."""
+    """Pull the deliverables out of the sandbox and score the mesh.
+
+    Scoring runs on the host, in a fresh process, after the episode has
+    ended. An episode that leaves no mesh, or one that cannot be read,
+    scores 0.
+    """
 
     async def score(state: TaskState, target: Target) -> Score:
-        folder = Path(run_dir)
+        """Copy out the delivered files, then score and render the mesh."""
+        folder = from_root(run_dir)
         folder.mkdir(parents=True, exist_ok=True)
         files = await collect_outputs(folder)
         mesh_file = folder / 'out' / 'benchy.stl'
@@ -366,8 +411,6 @@ async def collect_outputs(folder: Path) -> list[str]:
 
 def render_final(mesh_file: Path, folder: Path) -> None:
     """Keep a picture of what was scored; never fail the score over it."""
-    import subprocess
-
     subprocess.run(
         [
             sys.executable,
@@ -399,7 +442,7 @@ async def run_module(
     )
     try:
         out, err = await asyncio.wait_for(process.communicate(), timeout)
-    except asyncio.TimeoutError:
+    except TimeoutError:
         process.kill()
         return 1, '', f"timed out after {timeout} seconds"
     return process.returncode, out.decode(), err.decode()

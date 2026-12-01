@@ -2,54 +2,57 @@
 
 The index depends only on the mesh a model left behind, so a scorer fix
 can be applied to a finished edition without running any model. Each
-run's score.json and result.json are rewritten, then the leaderboard.
-An index that changes keeps its earlier value in result.json, under
-'index_history'.
+run's `score.json` and `result.json` are rewritten, then the leaderboard.
+An index that changes keeps its earlier value in `result.json`, under
+`index_history`.
 
 Usage:
-    python -m benchy_bench.rescore --edition 2026-11-30
+    benchy-bench rescore --edition 2026-11-30
 """
 
 import argparse
 import json
 from pathlib import Path
 
+from benchy_bench.config import edition_dir
+from benchy_bench.report import RUN_PREFIX, write_report
 from benchy_bench.scoring import SCORER_VERSION, score_file, summary_line
-from benchy_bench.sweep import write_leaderboard
 
-ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = ROOT / 'runs'
 FIRST_SCORER_VERSION = '0.1.0'
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+def main(argv: list[str] | None = None) -> None:
+    """Score an edition's meshes again with the current scorer."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench rescore',
+        description=main.__doc__
+    )
     parser.add_argument('--edition', required=True)
-    args = parser.parse_args()
-    edition_dir = RUNS_DIR / args.edition
+    args = parser.parse_args(argv)
+    folder = edition_dir(args.edition)
 
-    for result_file in sorted(edition_dir.glob('*/result.json')):
+    for result_file in sorted(folder.glob(f'*/{RUN_PREFIX}*/result.json')):
         row = json.loads(result_file.read_text())
+        name = f"{row['label']}, run {row.get('repeat', 1)}"
         mesh_file = result_file.parent / 'out' / 'benchy.stl'
         if row.get('status') != 'scored' or not mesh_file.exists():
-            print(f"{row['label']}: no scored mesh, left as it is", flush=True)
+            print(f"{name}: no scored mesh, left as it is", flush=True)
             continue
         before = row['index']
         rescore_run(row, mesh_file)
         result_file.write_text(json.dumps(row, indent=2))
         moved = "unchanged" if row['index'] == before else f"was {before:.2f}"
-        print(f"{row['label']}: {row['index']:.2f} ({moved})", flush=True)
+        print(f"{name}: {row['index']:.2f} ({moved})", flush=True)
 
-    write_leaderboard(edition_dir)
-    print(f"Rewrote {edition_dir / 'leaderboard.md'}")
+    write_report(folder)
+    print(f"Rewrote {folder / 'leaderboard.md'}")
 
 
 def rescore_run(row: dict, mesh_file: Path) -> None:
     """Score one mesh and fold the new numbers into its result row."""
     result = score_file(mesh_file)
-    (mesh_file.parent.parent / 'score.json').write_text(
-        json.dumps(result, indent=2)
-    )
+    score_file_path = mesh_file.parent.parent / 'score.json'
+    score_file_path.write_text(json.dumps(result, indent=2))
     if result['index'] != row['index']:
         row.setdefault('index_history', []).append({
             'index': row['index'],

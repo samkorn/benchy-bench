@@ -1,125 +1,241 @@
-"""Run the lineup one model at a time, in order, until credit runs out.
+"""Run the lineup through the task, one run at a time.
+
+A run is one model's attempt at the task (the code calls it an episode).
+`--repeats N` gives every model N runs. They happen in passes: every
+model once, then every model a second time, and so on, so a sweep that
+stops early (credit runs out, or you stop it) still leaves whole passes
+behind.
+
+Each run lands in `runs/<edition>/<model slug>/run-NN/` with its Inspect
+log, the files the model delivered, its score and a render. A scored run
+is skipped when the same command is given again, so a stopped sweep is
+resumed by repeating the command.
 
 Usage:
-    python -m benchy_bench.sweep --edition 2026-11-30
-    python -m benchy_bench.sweep --preflight
-    python -m benchy_bench.sweep --smoke
-
-Each model's run lands in runs/<edition>/<slug>/ with the Inspect log,
-the files it delivered, its score and a render. A finished model is
-skipped on a rerun, so a stopped sweep can simply be started again.
+    benchy-bench run --edition 2026-12 --repeats 3
+    benchy-bench run --only gpt-6.2-sol,grok-4.7
+    benchy-bench run --lineup my-lineup.toml
+    benchy-bench run --smoke
 """
 
 import argparse
-import asyncio
 import json
-import os
+import subprocess
 import time
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
-from dotenv import load_dotenv
 from inspect_ai import eval as inspect_eval
-from inspect_ai.model import GenerateConfig, get_model
-from inspect_ai.tool import tool
 
+from benchy_bench.config import (
+    DEFAULT_LINEUP_PATH,
+    ROOT,
+    SANDBOX_TYPES,
+    edition_dir,
+    prepare_environment,
+    relative_to_root,
+    require_api_key,
+)
 from benchy_bench.credit import credit_left, key_status
-from benchy_bench.lineup import LINEUP, SMOKE, Entry
-from benchy_bench.task import MAX_TURNS, MINUTES, SPEND_CAP_USD, benchy
+from benchy_bench.lineup import SMOKE, Entry, load_lineup, select
+from benchy_bench.report import run_dir_for, write_report
+from benchy_bench.task import (
+    MAX_TURNS,
+    MINUTES,
+    SPEND_CAP_USD,
+    TASK_VERSION,
+    benchy,
+)
 
-ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = ROOT / 'runs'
+SMOKE_EDITION = 'smoke'
 MIN_CREDIT_TO_START = 0.50
 CREDIT_RESERVE = 0.25
 REQUEST_TIMEOUT = 5400
 ATTEMPT_TIMEOUT = 2700
-# The sandbox plug-in needs the 1.5 Modal client, which predates the
-# newest image builder; a Dockerfile image builds the same on either.
-MODAL_IMAGE_BUILDER = '2025.06'
 CREDIT_WORDS = ('402', 'insufficient credits', 'requires more credits',
                 'key limit exceeded')
 
 
-def main() -> None:
-    args = parse_args()
-    load_dotenv(ROOT / '.env')
-    os.environ.setdefault('MODAL_IMAGE_BUILDER_VERSION', MODAL_IMAGE_BUILDER)
-    if not os.environ.get('OPENROUTER_API_KEY'):
-        raise SystemExit("OPENROUTER_API_KEY is not set (expected in .env)")
+@dataclass(frozen=True)
+class Episode:
+    """One model's attempt at the task.
 
-    entries = select_entries(args)
-    if args.preflight:
-        asyncio.run(preflight(entries))
-        return
+    Attributes:
+        entry: The model and how it is reached.
+        repeat: Which of the model's runs this is, counting from 1.
+        run_dir: Folder that receives everything the episode produces.
+    """
 
-    edition_dir = RUNS_DIR / args.edition
-    edition_dir.mkdir(parents=True, exist_ok=True)
-    for entry in entries:
-        run_dir = edition_dir / entry.slug
-        if already_scored(run_dir) and not args.rerun:
-            say(f"{entry.label}: already scored, skipping")
+    entry: Entry
+    repeat: int
+    run_dir: Path
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run models through the task and score what they build."""
+    args = parse_args(argv)
+    prepare_environment()
+    require_api_key()
+
+    if args.smoke:
+        entries = [SMOKE]
+    else:
+        entries = select(load_lineup(args.lineup), args.only)
+    folder = edition_dir(args.edition or default_edition(args.smoke))
+    folder.mkdir(parents=True, exist_ok=True)
+
+    for episode in plan_episodes(entries, args.repeats, folder):
+        name = episode_name(episode, args.repeats)
+        if already_scored(episode.run_dir) and not args.rerun:
+            say(f"{name}: already scored, skipping")
             continue
         credit = credit_left()
         if credit < MIN_CREDIT_TO_START:
-            say(f"Stopping before {entry.label}: ${credit:.2f} credit left")
+            say(f"Stopping before {name}: ${credit:.2f} credit left")
             break
-        result = run_model(entry, run_dir, credit, args)
-        (run_dir / 'result.json').write_text(json.dumps(result, indent=2))
-        write_leaderboard(edition_dir)
-        say(result_line(result))
+        result = run_episode(episode, credit, args)
+        result_file = episode.run_dir / 'result.json'
+        result_file.write_text(json.dumps(result, indent=2))
+        write_report(folder)
+        say(result_line(name, result))
         if result['status'] == 'out_of_credit':
             say("Stopping: OpenRouter reports the credit is used up")
             break
     say(f"Sweep finished with ${credit_left():.2f} credit left")
 
 
+def parse_args(argv: list[str] | None) -> argparse.Namespace:
+    """Read the command line for `benchy-bench run`."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench run',
+        description=main.__doc__
+    )
+    parser.add_argument(
+        '--edition',
+        help="name of the folder under runs/ (default: today's date)"
+    )
+    parser.add_argument(
+        '--repeats',
+        type=positive_int,
+        default=1,
+        help="runs per model (default: 1)"
+    )
+    parser.add_argument(
+        '--lineup',
+        type=Path,
+        default=DEFAULT_LINEUP_PATH,
+        help="lineup file to read (default: lineup.toml)"
+    )
+    parser.add_argument(
+        '--only',
+        help="comma-separated slugs: run just these models"
+    )
+    parser.add_argument(
+        '--sandbox',
+        default='modal',
+        choices=SANDBOX_TYPES,
+        help="where the sandbox runs (default: modal)"
+    )
+    parser.add_argument(
+        '--rerun',
+        action='store_true',
+        help="run again even where a score already exists"
+    )
+    parser.add_argument(
+        '--smoke',
+        action='store_true',
+        help="run one cheap model at low effort, to test the set-up"
+    )
+    parser.add_argument(
+        '--max-turns',
+        type=positive_int,
+        default=MAX_TURNS,
+        help=f"turn budget per run (default: {MAX_TURNS})"
+    )
+    parser.add_argument(
+        '--minutes',
+        type=positive_int,
+        default=MINUTES,
+        help=f"minutes allowed per run (default: {MINUTES})"
+    )
+    spend_help = (
+        "inference budget per run, in dollars "
+        f"(default: {SPEND_CAP_USD:.0f})"
+    )
+    parser.add_argument(
+        '--spend-cap',
+        type=float,
+        default=SPEND_CAP_USD,
+        help=spend_help
+    )
+    return parser.parse_args(argv)
+
+
+def positive_int(text: str) -> int:
+    """Parse a whole number of at least 1 from the command line."""
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
+
+
+def default_edition(smoke: bool) -> str:
+    """Today's date, or a fixed scratch name for smoke tests."""
+    return SMOKE_EDITION if smoke else datetime.now().strftime('%Y-%m-%d')
+
+
+# --- Planning ------------------------------------------------------------
+
+def plan_episodes(
+    entries: list[Entry],
+    repeats: int,
+    folder: Path
+) -> list[Episode]:
+    """Every episode of a sweep, in the order they run.
+
+    Passes come first, models second: all of pass 1, then all of pass 2.
+    """
+    return [
+        Episode(entry, repeat, run_dir_for(folder, entry.slug, repeat))
+        for repeat in range(1, repeats + 1)
+        for entry in entries
+    ]
+
+
 def already_scored(run_dir: Path) -> bool:
-    """A run that errored is tried again; only a scored one is kept."""
+    """Whether an episode has a score. An errored one is tried again."""
     result_file = run_dir / 'result.json'
     if not result_file.exists():
         return False
     return json.loads(result_file.read_text()).get('status') == 'scored'
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--edition', default=datetime.now().strftime('%Y-%m-%d'))
-    parser.add_argument('--sandbox', default='modal', choices=('modal', 'docker'))
-    parser.add_argument('--only', help="comma-separated slugs to run")
-    parser.add_argument('--smoke', action='store_true')
-    parser.add_argument('--preflight', action='store_true')
-    parser.add_argument('--rerun', action='store_true')
-    parser.add_argument('--max-turns', type=int, default=MAX_TURNS)
-    parser.add_argument('--minutes', type=int, default=MINUTES)
-    parser.add_argument('--spend-cap', type=float, default=SPEND_CAP_USD)
-    return parser.parse_args()
+def episode_name(episode: Episode, repeats: int) -> str:
+    """How an episode is named in the console output."""
+    if repeats == 1 and episode.repeat == 1:
+        return episode.entry.label
+    return f"{episode.entry.label} (run {episode.repeat} of {repeats})"
 
 
-def select_entries(args: argparse.Namespace) -> list[Entry]:
-    if args.smoke:
-        return [SMOKE]
-    if args.only:
-        wanted = args.only.split(',')
-        return [entry for entry in LINEUP if entry.slug in wanted]
-    return list(LINEUP)
+# --- One episode ---------------------------------------------------------
 
-
-# --- One model -----------------------------------------------------------
-
-def run_model(
-    entry: Entry,
-    run_dir: Path,
+def run_episode(
+    episode: Episode,
     credit: float,
     args: argparse.Namespace
 ) -> dict:
     """Run one episode and boil the Inspect log down to a result row."""
+    entry, run_dir = episode.entry, episode.run_dir
     run_dir.mkdir(parents=True, exist_ok=True)
     spend_cap = min(args.spend_cap, credit - CREDIT_RESERVE)
     result = {
         **asdict(entry),
+        'repeat': episode.repeat,
         'status': 'error',
         'index': None,
+        'task_version': TASK_VERSION,
+        'harness_commit': harness_commit(),
         'max_turns': args.max_turns,
         'minutes': args.minutes,
         'spend_cap_usd': round(spend_cap, 2),
@@ -127,14 +243,18 @@ def run_model(
         'sandbox': args.sandbox,
         'started': datetime.now().isoformat(timespec='seconds')
     }
-    say(f"{entry.label}: starting ({entry.model} via {entry.provider}, "
-        f"effort {entry.effort}, spend cap ${spend_cap:.2f})")
+    starting = (
+        f"{episode_name(episode, args.repeats)}: starting "
+        f"({entry.model} via {entry.provider}, effort {entry.effort}, "
+        f"spend cap ${spend_cap:.2f})"
+    )
+    say(starting)
     used_before = key_status()['usage']
     clock = time.time()
     try:
         logs = inspect_eval(
             benchy(
-                run_dir=str(run_dir),
+                run_dir=relative_to_root(run_dir),
                 sandbox_type=args.sandbox,
                 vision=entry.vision,
                 max_turns=args.max_turns,
@@ -143,7 +263,10 @@ def run_model(
             ),
             model=f'openrouter/{entry.model}',
             model_args={
-                'provider': {'order': [entry.provider], 'allow_fallbacks': False}
+                'provider': {
+                    'order': [entry.provider],
+                    'allow_fallbacks': False
+                }
             },
             reasoning_effort=entry.effort,
             max_tokens=entry.max_output,
@@ -169,7 +292,10 @@ def run_model(
 
 def read_log(log) -> dict:
     """Pull the score, usage and stop reason out of an Inspect log."""
-    found = {'log': str(log.location), 'eval_status': log.status}
+    found = {
+        'log': relative_to_root(log.location),
+        'eval_status': log.status
+    }
     if log.error:
         found['error'] = log.error.message
     if not log.samples:
@@ -212,103 +338,44 @@ def settled_usage(wait_seconds: int = 60) -> float:
 
 
 def is_credit_error(message: str) -> bool:
+    """Whether an error message means the OpenRouter credit ran out."""
     lowered = message.lower()
     return any(word in lowered for word in CREDIT_WORDS)
 
 
-# --- Preflight -----------------------------------------------------------
-
-async def preflight(entries: list[Entry]) -> None:
-    """One tiny tool-calling request per model, to catch a bad pin early."""
-    for entry in entries:
-        try:
-            model = get_model(
-                f'openrouter/{entry.model}',
-                config=GenerateConfig(
-                    reasoning_effort='low',
-                    max_tokens=4000,
-                    max_retries=1,
-                    timeout=180
-                ),
-                provider={'order': [entry.provider], 'allow_fallbacks': False}
-            )
-            output = await model.generate(
-                "Call the ping tool once, with no other text.",
-                tools=[ping()]
-            )
-            called = bool(output.message.tool_calls)
-            cost = output.usage.total_cost if output.usage else None
-            say(f"{entry.label:28s} ok  tool call: {called}  "
-                f"served as: {output.model}  cost: {cost}")
-        except Exception as error:
-            say(f"{entry.label:28s} FAILED  {type(error).__name__}: "
-                f"{str(error)[:300]}")
-
-
-@tool
-def ping():
-    async def execute() -> str:
-        """Check that tool calling works."""
-        return "pong"
-
-    return execute
-
-
-# --- Reporting -----------------------------------------------------------
-
-def write_leaderboard(edition_dir: Path) -> None:
-    rows = [
-        json.loads(path.read_text())
-        for path in sorted(edition_dir.glob('*/result.json'))
-    ]
-    scored = [row for row in rows if row['status'] == 'scored']
-    scored.sort(key=lambda row: -row['index'])
-    lines = [
-        f"# Benchy from memory: edition {edition_dir.name}",
-        "",
-        "| Model | Index | Geometry | Silhouette | Regions | Turns | "
-        "Ended | Cost | Minutes |",
-        "|---|---|---|---|---|---|---|---|---|"
-    ]
-    for row in scored:
-        parts = row.get('components') or {}
-        mark = ' †' if row.get('turned') else ''
-        lines.append(
-            f"| {row['label']}{mark} | {row['index']:.1f} | "
-            f"{100 * parts.get('geometry', 0):.0f} | "
-            f"{100 * parts.get('silhouette', 0):.0f} | "
-            f"{100 * parts.get('regions', 0):.0f} | "
-            f"{row.get('turns')} | {row.get('ended')} | "
-            f"${row['cost_usd']:.2f} | {row['minutes_taken']} |"
+def harness_commit() -> str | None:
+    """The git commit of this checkout, if it is one."""
+    try:
+        found = subprocess.run(
+            ['git', 'rev-parse', '--short', 'HEAD'],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=10
         )
-    if any(row.get('turned') for row in scored):
-        lines += [
-            "",
-            "† Scored turned from the pose it was submitted in, because "
-            "the turned pose scores higher."
-        ]
-    others = [row for row in rows if row['status'] != 'scored']
-    if others:
-        lines += ["", "Not scored:"]
-        lines += [
-            f"- {row['label']}: {row['status']} "
-            f"({str(row.get('error'))[:160]})"
-            for row in others
-        ]
-    (edition_dir / 'leaderboard.md').write_text('\n'.join(lines) + '\n')
-    (edition_dir / 'results.json').write_text(json.dumps(rows, indent=2))
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return found.stdout.strip() or None
 
 
-def result_line(result: dict) -> str:
+# --- Console -------------------------------------------------------------
+
+def result_line(name: str, result: dict) -> str:
+    """One line saying how an episode ended."""
     if result['status'] != 'scored':
-        return (f"{result['label']}: {result['status']} "
-                f"(${result['cost_usd']:.2f}) {str(result.get('error'))[:300]}")
-    return (f"{result['label']}: index {result['index']:.1f}, "
-            f"{result.get('turns')} turns, ended: {result.get('ended')}, "
-            f"${result['cost_usd']:.2f}, {result['minutes_taken']} min")
+        return (
+            f"{name}: {result['status']} (${result['cost_usd']:.2f}) "
+            f"{str(result.get('error'))[:300]}"
+        )
+    return (
+        f"{name}: index {result['index']:.1f}, "
+        f"{result.get('turns')} turns, ended: {result.get('ended')}, "
+        f"${result['cost_usd']:.2f}, {result['minutes_taken']} min"
+    )
 
 
 def say(message: str) -> None:
+    """Print a timestamped line straight away."""
     print(f"[{datetime.now().strftime('%H:%M:%S')}] {message}", flush=True)
 
 

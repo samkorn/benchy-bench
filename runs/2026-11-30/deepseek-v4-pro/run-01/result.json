@@ -1,0 +1,41 @@
+{
+  "slug": "deepseek-v4-pro",
+  "label": "DeepSeek V4 Pro (0813)",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "provider": "together",
+  "effort": "max",
+  "vision": false,
+  "max_output": 128000,
+  "note": "Text-only model: no rendered images; served by Together",
+  "repeat": 1,
+  "status": "scored",
+  "index": 0.0,
+  "task_version": "0.1.0",
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T00:33:42",
+  "log": "runs/2026-11-30/deepseek-v4-pro/run-01/logs/2026-12-01T05-33-43-00-00_benchy_7M8QgVYdJuZTxLwygfiVus.eval",
+  "eval_status": "success",
+  "turns": 30,
+  "ended": "turn budget used",
+  "spend_seen_usd": 0.239,
+  "tokens": {
+    "input": 42328,
+    "output": 38841,
+    "reasoning": 24383,
+    "cache_read": 549788,
+    "cache_write": 0
+  },
+  "explanation": "No mesh was left at /home/agent/out/benchy.stl.",
+  "valid": false,
+  "files": [
+    "hull_test.stl",
+    "hull_test5.stl",
+    "hull_test6.stl"
+  ],
+  "minutes_taken": 6.8,
+  "cost_usd": 0.239
+}

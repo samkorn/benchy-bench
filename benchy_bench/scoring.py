@@ -12,15 +12,18 @@ clearly higher, so turning can never cost a submission points.
 
 Size is never normalised: a Benchy at the wrong scale is a wrong Benchy.
 
+The index, its parts and the reasons for them are described in
+docs/scoring.md.
+
 Usage:
-    python -m benchy_bench.scoring SUBMISSION.stl --out score.json
-    python -m benchy_bench.scoring --calibrate
+    benchy-bench score SUBMISSION.stl
+    benchy-bench score SUBMISSION.stl --out score.json
+    benchy-bench score --calibrate
 """
 
 import argparse
 import itertools
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -29,10 +32,11 @@ import trimesh
 from PIL import Image, ImageDraw
 from scipy.spatial import cKDTree
 
-ROOT = Path(__file__).resolve().parent.parent
-SOURCE_REF_PATH = ROOT / 'reference' / '3DBenchy.stl'
-REF_PATH = ROOT / 'reference' / '3DBenchy_canonical.stl'
-ANCHOR_PATH = ROOT / 'reference' / 'anchors.json'
+from benchy_bench.config import REFERENCE_DIR
+
+SOURCE_REF_PATH = REFERENCE_DIR / '3DBenchy.stl'
+REF_PATH = REFERENCE_DIR / '3DBenchy_canonical.stl'
+ANCHOR_PATH = REFERENCE_DIR / 'anchors.json'
 
 SAMPLES = 200_000
 F_THRESHOLDS = (0.5, 1.0, 2.0)
@@ -68,13 +72,34 @@ REGIONS = (
 )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('submission', nargs='?', type=Path)
-    parser.add_argument('--out', type=Path)
-    parser.add_argument('--calibrate', action='store_true')
-    parser.add_argument('--skip-best-fit', action='store_true')
-    args = parser.parse_args()
+def main(argv: list[str] | None = None) -> None:
+    """Score a mesh file against the reference 3DBenchy."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench score',
+        description=main.__doc__
+    )
+    parser.add_argument(
+        'submission',
+        nargs='?',
+        type=Path,
+        help="mesh file to score (STL, or anything trimesh reads)"
+    )
+    parser.add_argument(
+        '--out',
+        type=Path,
+        help="write the full result here as JSON and print one line"
+    )
+    parser.add_argument(
+        '--calibrate',
+        action='store_true',
+        help="measure the index's zero point again from the reference"
+    )
+    parser.add_argument(
+        '--skip-best-fit',
+        action='store_true',
+        help="skip the best-fit diagnostic, which takes the longest"
+    )
+    args = parser.parse_args(argv)
 
     if args.calibrate:
         calibrate()
@@ -150,6 +175,11 @@ def score_file(path: Path, best_fit: bool = True) -> dict:
 
 
 def load_submission(path: Path) -> trimesh.Trimesh:
+    """Read a mesh file and tidy it without changing its shape.
+
+    Raises:
+        ValueError: If the file is too large or holds no triangles.
+    """
     if path.stat().st_size > MAX_FILE_BYTES:
         raise ValueError("file is larger than 300 MB")
     mesh = trimesh.load(path, force='mesh', process=True)
@@ -163,19 +193,22 @@ def load_submission(path: Path) -> trimesh.Trimesh:
 
 
 def mesh_facts(mesh: trimesh.Trimesh) -> dict:
+    """Basic facts about a mesh, as submitted."""
     watertight = bool(mesh.is_watertight)
+    volume_cm3 = round(float(mesh.volume) / 1000, 3) if watertight else None
     return {
         'faces': int(len(mesh.faces)),
         'watertight': watertight,
         'bodies': int(mesh.body_count),
         'extents_mm': np.round(mesh.extents, 3).tolist(),
         'bounds_mm': np.round(mesh.bounds, 3).tolist(),
-        'volume_cm3': round(float(mesh.volume) / 1000, 3) if watertight else None,
+        'volume_cm3': volume_cm3,
         'surface_area_cm2': round(float(mesh.area) / 100, 2)
     }
 
 
 def summary_line(result: dict) -> str:
+    """A result in one line: the index and its three parts."""
     if not result['valid']:
         return f"index 0.0 (invalid: {'; '.join(result['problems'])})"
     parts = result['components']
@@ -190,6 +223,7 @@ def summary_line(result: dict) -> str:
 # --- Reference and anchors -----------------------------------------------
 
 def load_reference() -> trimesh.Trimesh:
+    """The reference mesh in the task's frame, built on first use."""
     if not REF_PATH.exists():
         build_canonical_reference()
     return trimesh.load(REF_PATH, force='mesh')
@@ -215,6 +249,7 @@ def build_canonical_reference() -> None:
 
 
 def load_anchors() -> dict:
+    """The index's zero point for each part, measured on first use."""
     if not ANCHOR_PATH.exists():
         calibrate()
     return json.loads(ANCHOR_PATH.read_text())
@@ -316,15 +351,15 @@ def candidate_rotations(
         number for number in np.argsort(costs)
         if number != 0 and costs[number] < costs[0]
     ]
-    return [rotations[0]] + [
-        rotations[number] for number in nominated[:TURN_SHORTLIST]
-    ]
+    turns = [rotations[number] for number in nominated[:TURN_SHORTLIST]]
+    return [rotations[0], *turns]
 
 
 def turned_and_seated(
     mesh: trimesh.Trimesh,
     rotation: np.ndarray
 ) -> trimesh.Trimesh:
+    """A copy of the mesh, rotated and then seated on the bed."""
     posed = mesh.copy()
     transform = np.eye(4)
     transform[:3, :3] = rotation
@@ -339,7 +374,8 @@ def axis_rotations() -> list[np.ndarray]:
     for order in itertools.permutations(range(3)):
         for signs in itertools.product((1.0, -1.0), repeat=3):
             matrix = np.zeros((3, 3))
-            for row, (column, sign) in enumerate(zip(order, signs)):
+            pairs = zip(order, signs, strict=True)
+            for row, (column, sign) in enumerate(pairs):
                 matrix[row, column] = sign
             is_identity = np.allclose(matrix, np.eye(3))
             if np.linalg.det(matrix) > 0 and not is_identity:
@@ -348,6 +384,11 @@ def axis_rotations() -> list[np.ndarray]:
 
 
 def describe_rotation(rotation: np.ndarray) -> str:
+    """Name a rotation by where each axis came from.
+
+    `X<--X Y<--Y Z<-+Z` reads: the new X is the old -X, the new Y is the
+    old -Y and Z is unchanged, which is a half turn about Z.
+    """
     if np.allclose(rotation, np.eye(3)):
         return 'none'
     names = 'XYZ'
@@ -385,6 +426,7 @@ def icp_fit(
 
 
 def rigid_step(source: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """The rigid transform that best maps paired points onto each other."""
     source_mid = source.mean(axis=0)
     target_mid = target.mean(axis=0)
     u, _, vt = np.linalg.svd((source - source_mid).T @ (target - target_mid))
@@ -439,6 +481,7 @@ def signed_distance(points: np.ndarray, mesh: trimesh.Trimesh) -> np.ndarray:
 
 
 def as_pyvista(mesh: trimesh.Trimesh) -> pv.PolyData:
+    """The same triangles as a PyVista surface."""
     corners = np.full((len(mesh.faces), 1), 3)
     return pv.PolyData(
         np.asarray(mesh.vertices, dtype=float),
@@ -447,6 +490,7 @@ def as_pyvista(mesh: trimesh.Trimesh) -> pv.PolyData:
 
 
 def spread(distances: np.ndarray) -> dict:
+    """Mean, median, 95th percentile and maximum of a set of distances."""
     return {
         'mean_mm': float(distances.mean()),
         'median_mm': float(np.median(distances)),
@@ -456,6 +500,14 @@ def spread(distances: np.ndarray) -> dict:
 
 
 def fscore(precise: np.ndarray, complete: np.ndarray) -> dict:
+    """Precision, recall and their harmonic mean.
+
+    Args:
+        precise: For each sample on the submission, whether it lies
+            within the threshold of the reference.
+        complete: For each sample on the reference, whether it lies
+            within the threshold of the submission.
+    """
     precision = float(precise.mean()) if len(precise) else 0.0
     recall = float(complete.mean()) if len(complete) else 0.0
     both = precision + recall
@@ -491,6 +543,7 @@ def region_scores(
 
 
 def region_of(points: np.ndarray) -> np.ndarray:
+    """The number of the region each point falls in."""
     labels = np.full(len(points), len(REGIONS) - 1)
     for number in reversed(range(len(REGIONS))):
         x_low, x_high, y_reach, z_low, z_high = REGIONS[number][1]
@@ -504,6 +557,7 @@ def region_of(points: np.ndarray) -> np.ndarray:
 
 
 def silhouette_scores(mesh: trimesh.Trimesh, ref: trimesh.Trimesh) -> dict:
+    """Overlap (intersection over union) of the outlines from each side."""
     scores = {}
     for view, axis in SILHOUETTE_VIEWS.items():
         first, second = silhouette(mesh, axis), silhouette(ref, axis)
@@ -538,7 +592,10 @@ def volume_overlap(mesh: trimesh.Trimesh, ref: trimesh.Trimesh) -> dict:
     """
     if mesh.is_watertight:
         try:
-            shared = trimesh.boolean.intersection([mesh, ref], engine='manifold')
+            shared = trimesh.boolean.intersection(
+                [mesh, ref],
+                engine='manifold'
+            )
             common = float(shared.volume)
             union = float(mesh.volume + ref.volume - common)
             if union > 0 and 0 <= common <= union:
@@ -554,6 +611,7 @@ def volume_overlap(mesh: trimesh.Trimesh, ref: trimesh.Trimesh) -> dict:
 
 
 def voxel_overlap(mesh: trimesh.Trimesh, ref: trimesh.Trimesh) -> dict:
+    """Solid overlap estimated by sampling occupancy on a regular grid."""
     low = np.maximum(np.minimum(mesh.bounds[0], ref.bounds[0]), CANVAS_LOW)
     high = np.minimum(np.maximum(mesh.bounds[1], ref.bounds[1]), CANVAS_HIGH)
     axes = [np.arange(low[i], high[i], VOXEL_PITCH) for i in range(3)]
@@ -590,7 +648,10 @@ def components(measured: dict, anchors: dict) -> dict:
             measured['silhouette']['mean'],
             anchors['silhouette']
         ),
-        'regions': above_anchor(measured['regions']['mean'], anchors['regions']),
+        'regions': above_anchor(
+            measured['regions']['mean'],
+            anchors['regions']
+        ),
         'f1': f1,
         'iou': iou,
         'chamfer': chamfer
@@ -598,10 +659,12 @@ def components(measured: dict, anchors: dict) -> dict:
 
 
 def above_anchor(value: float, anchor: float) -> float:
+    """Rescale so the anchor maps to 0 and a perfect 1 stays at 1."""
     return float(np.clip((value - anchor) / (1.0 - anchor), 0.0, 1.0))
 
 
 def index_from(parts: dict) -> float:
+    """The weighted sum of the three parts, on a 0 to 100 scale."""
     total = sum(weight * parts[name] for name, weight in WEIGHTS.items())
     return round(100.0 * total, 2)
 

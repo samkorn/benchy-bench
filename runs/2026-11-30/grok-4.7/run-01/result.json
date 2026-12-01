@@ -1,0 +1,59 @@
+{
+  "slug": "grok-4.7",
+  "label": "Grok 4.7",
+  "model": "x-ai/grok-4.7",
+  "provider": "xai",
+  "effort": "xhigh",
+  "vision": true,
+  "max_output": 128000,
+  "note": "",
+  "repeat": 1,
+  "status": "scored",
+  "index": 28.83,
+  "task_version": "0.1.0",
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-11-30T23:33:37",
+  "log": "runs/2026-11-30/grok-4.7/run-01/logs/2026-12-01T04-33-38-00-00_benchy_kCu2wyzrxbCixTNZ9r8Ub8.eval",
+  "eval_status": "success",
+  "turns": 26,
+  "ended": "submitted",
+  "spend_seen_usd": 2.0427,
+  "tokens": {
+    "input": 187468,
+    "output": 132486,
+    "reasoning": 113397,
+    "cache_read": 2066944,
+    "cache_write": 0
+  },
+  "explanation": "index 28.8 (geometry 36, silhouette 27, regions 18)",
+  "valid": true,
+  "components": {
+    "geometry": 0.36283787887788915,
+    "silhouette": 0.2652514829653786,
+    "regions": 0.17932919288388832,
+    "f1": 0.26510185671456465,
+    "iou": 0.2688731594762642,
+    "chamfer": 0.5545386204428384
+  },
+  "problems": [],
+  "best_fit_index": 27.05,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 31.1,
+  "cost_usd": 2.2033,
+  "index_history": [
+    {
+      "index": 26.86,
+      "scorer_version": "0.1.0"
+    }
+  ],
+  "turned": false,
+  "index_as_submitted": 28.83,
+  "scorer_version": "0.2.0"
+}

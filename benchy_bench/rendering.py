@@ -2,13 +2,15 @@
 
 Runs on the host, never in the sandbox: the same renderer draws every
 model's work, and the only thing it takes from a sandbox is a mesh file.
+The picture and the measurements printed here are what a model sees when
+it calls the `render` tool, so changing either changes the task.
 
 Usage:
-    python -m benchy_bench.rendering MESH.stl OUT.png
+    benchy-bench render MESH.stl OUT.png
 """
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -31,14 +33,25 @@ VIEWS = (
 )
 
 
-def main() -> None:
-    mesh_path, image_path = Path(sys.argv[1]), Path(sys.argv[2])
-    facts = render_views(mesh_path, image_path)
+def main(argv: list[str] | None = None) -> None:
+    """Draw the four standard views of a mesh and print its measurements."""
+    parser = argparse.ArgumentParser(
+        prog='benchy-bench render',
+        description=main.__doc__
+    )
+    parser.add_argument('mesh', type=Path, help="mesh file to draw")
+    parser.add_argument('image', type=Path, help="PNG file to write")
+    args = parser.parse_args(argv)
+    facts = render_views(args.mesh, args.image)
     print(json.dumps(facts))
 
 
 def render_views(mesh_path: Path, image_path: Path) -> dict:
-    """Draw the four views and return the mesh's basic measurements."""
+    """Draw the four views and return the mesh's basic measurements.
+
+    Raises:
+        ValueError: If the file holds no triangles.
+    """
     mesh = trimesh.load(mesh_path, force='mesh', process=True)
     if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) == 0:
         raise ValueError("the file holds no triangles")
@@ -76,6 +89,7 @@ def render_views(mesh_path: Path, image_path: Path) -> dict:
 
 
 def mesh_facts(mesh: trimesh.Trimesh) -> dict:
+    """Where the mesh sits, how big it is and whether it is one solid."""
     watertight = bool(mesh.is_watertight)
     low, high = np.round(mesh.bounds, 2).tolist()
     return {

@@ -1,17 +1,25 @@
+# Secrets and local environments.
 .env
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 .DS_Store
 
+# Console output of a sweep. Everything in it is also in the results.
+*.log
+
 # Inspect's default log folder. Each run's own logs/ folder is kept: it
-# is the full transcript of the episode.
+# is the full transcript of the run.
 /logs/
 
-# Scratch output of `python -m benchy_bench.sandbox_check`.
+# Scratch editions: `benchy-bench run --smoke` and
+# `benchy-bench check-sandbox`.
+runs/smoke/
 runs/sandbox-check/
 
 # Two 38 MB test meshes one model left in its out/ folder beside its
 # deliverables. Too big for GitHub and not part of the result.
-runs/2026-11-30/deepseek-v4-pro/out/hull_test5.stl
-runs/2026-11-30/deepseek-v4-pro/out/hull_test6.stl
+runs/2026-11-30/deepseek-v4-pro/run-01/out/hull_test5.stl
+runs/2026-11-30/deepseek-v4-pro/run-01/out/hull_test6.stl
