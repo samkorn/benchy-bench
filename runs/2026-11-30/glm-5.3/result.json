@@ -1,0 +1,53 @@
+{
+  "slug": "glm-5.3",
+  "label": "GLM 5.3",
+  "model": "z-ai/glm-5.3",
+  "provider": "z-ai/fp8",
+  "effort": "max",
+  "vision": false,
+  "max_output": 128000,
+  "note": "Text-only model: no rendered images",
+  "status": "scored",
+  "index": 26.6,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T00:40:38",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/glm-5.3/logs/2026-12-01T05-40-38-00-00_benchy_GyHLPknp9oWhyPMwoCWr2v.eval",
+  "eval_status": "success",
+  "turns": 25,
+  "ended": "submitted",
+  "spend_seen_usd": 1.8515,
+  "tokens": {
+    "input": 191698,
+    "output": 178721,
+    "reasoning": 166166,
+    "cache_read": 3503872,
+    "cache_write": 0
+  },
+  "explanation": "index 26.6 (geometry 31, silhouette 19, regions 24)",
+  "valid": true,
+  "components": {
+    "geometry": 0.31314732275091856,
+    "silhouette": 0.19422166714983385,
+    "regions": 0.23540078051209504,
+    "f1": 0.21422370317547593,
+    "iou": 0.0913422160258801,
+    "chamfer": 0.6338760490513997
+  },
+  "problems": [
+    "scored in a different orientation, which scores higher than the one submitted (X<--X Y<--Y Z<-+Z)"
+  ],
+  "best_fit_index": 31.0,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 38.2,
+  "cost_usd": 2.0079,
+  "turned": true,
+  "index_as_submitted": 23.42,
+  "scorer_version": "0.2.0"
+}

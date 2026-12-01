@@ -1,0 +1,16 @@
+# Top-level Python packages for the sandbox.
+#
+# build123d and CadQuery are pinned as a pair. Both sit on the OpenCascade
+# wrapper that installs as the module `OCP`, and each release of each
+# library accepts only one OCP series. These two share the 7.9 series.
+# Move them together, and only to a pair that shares a series, or one of
+# them stops importing (edition 2026-11-30 ran with build123d broken for
+# exactly this reason).
+build123d==0.12.0
+cadquery==2.8.0
+numpy
+scipy
+trimesh
+shapely
+manifold3d
+numpy-stl

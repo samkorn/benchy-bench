@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Inspect's default log folder. Each run's own logs/ folder is kept: it
+# is the full transcript of the episode.
+/logs/
+
+# Scratch output of `python -m benchy_bench.sandbox_check`.
+runs/sandbox-check/
+
+# Two 38 MB test meshes one model left in its out/ folder beside its
+# deliverables. Too big for GitHub and not part of the result.
+runs/2026-11-30/deepseek-v4-pro/out/hull_test5.stl
+runs/2026-11-30/deepseek-v4-pro/out/hull_test6.stl

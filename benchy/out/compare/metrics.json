@@ -1,0 +1,359 @@
+{
+  "alignment": {
+    "reference_yaw": "turned 180 degrees",
+    "icp": {
+      "shift_mm": [
+        2.82,
+        0.183,
+        -0.888
+      ],
+      "rotation_deg": 4.609
+    }
+  },
+  "basics": {
+    "mine": {
+      "extents_mm": [
+        59.999,
+        31.011,
+        48.0
+      ],
+      "volume_cm3": 17.247,
+      "surface_area_cm2": 90.79,
+      "centre_of_mass_mm": [
+        26.28,
+        0.01,
+        11.67
+      ],
+      "faces": 27568
+    },
+    "reference": {
+      "extents_mm": [
+        60.001,
+        31.004,
+        48.0
+      ],
+      "volume_cm3": 15.551,
+      "surface_area_cm2": 94.31,
+      "centre_of_mass_mm": [
+        30.56,
+        -0.0,
+        13.52
+      ],
+      "faces": 225154
+    }
+  },
+  "mine_vs_reference": {
+    "chamfer_mm": 1.2883655290024172,
+    "accuracy": {
+      "mean_mm": 1.1537668987955916,
+      "rms_mm": 1.4908796639837156,
+      "median_mm": 0.8891582960122707,
+      "p95_mm": 2.993155908131728,
+      "max_mm": 5.137387523662045
+    },
+    "completeness": {
+      "mean_mm": 1.4229641592092426,
+      "rms_mm": 2.0655187702778623,
+      "median_mm": 0.9560906416770778,
+      "p95_mm": 4.600001751072654,
+      "max_mm": 8.225631417256912
+    },
+    "hausdorff_mm": 8.225631417256912,
+    "normal_consistency": 0.6705854226859463,
+    "fscore": {
+      "0.25mm": {
+        "precision": 0.17495333333333332,
+        "recall": 0.16778333333333334,
+        "f": 0.17129333566748683
+      },
+      "0.5mm": {
+        "precision": 0.29595333333333335,
+        "recall": 0.28396333333333335,
+        "f": 0.2898343844038895
+      },
+      "1.0mm": {
+        "precision": 0.55755,
+        "recall": 0.5143666666666666,
+        "f": 0.5350884894659099
+      },
+      "2.0mm": {
+        "precision": 0.7918266666666667,
+        "recall": 0.75901,
+        "f": 0.7750711228132772
+      }
+    },
+    "volume": {
+      "iou": 0.5073455836284815,
+      "shared_mm3": 11039.035018287424,
+      "extra_mm3": 6207.884708494941,
+      "missing_mm3": 4511.493817172086
+    }
+  },
+  "after_icp": {
+    "chamfer_mm": 1.0787957540331174,
+    "accuracy": {
+      "mean_mm": 0.9732293867424893,
+      "rms_mm": 1.270326994307801,
+      "median_mm": 0.7501772249298738,
+      "p95_mm": 2.660755845173297,
+      "max_mm": 4.550189009795564
+    },
+    "completeness": {
+      "mean_mm": 1.1843621213237456,
+      "rms_mm": 1.6377319892918367,
+      "median_mm": 0.7934595255311485,
+      "p95_mm": 3.723440690310603,
+      "max_mm": 5.540222184363369
+    },
+    "hausdorff_mm": 5.540222184363369,
+    "normal_consistency": 0.6857365199643585,
+    "fscore": {
+      "0.25mm": {
+        "precision": 0.18102,
+        "recall": 0.17373,
+        "f": 0.17730009640591965
+      },
+      "0.5mm": {
+        "precision": 0.35205,
+        "recall": 0.33617,
+        "f": 0.34392679230478623
+      },
+      "1.0mm": {
+        "precision": 0.63463,
+        "recall": 0.59737,
+        "f": 0.615436563474026
+      },
+      "2.0mm": {
+        "precision": 0.86817,
+        "recall": 0.80415,
+        "f": 0.8349345884758897
+      }
+    },
+    "volume": {
+      "iou": 0.5449233953411351,
+      "shared_mm3": 11568.273924104053,
+      "extra_mm3": 5678.6458026784585,
+      "missing_mm3": 3982.254911355458
+    }
+  },
+  "baselines": {
+    "bounding_box": {
+      "chamfer_mm": 7.443615565001578,
+      "accuracy": {
+        "mean_mm": 8.400538209837592,
+        "rms_mm": 10.099188866650874,
+        "median_mm": 7.586924940075847,
+        "p95_mm": 20.24414148740108,
+        "max_mm": 23.917279217278345
+      },
+      "completeness": {
+        "mean_mm": 6.486692920165565,
+        "rms_mm": 7.571005088602362,
+        "median_mm": 7.012242745960327,
+        "p95_mm": 12.81493710076396,
+        "max_mm": 15.500594761451351
+      },
+      "hausdorff_mm": 23.917279217278345,
+      "normal_consistency": 0.6345756070767247,
+      "fscore": {
+        "0.25mm": {
+          "precision": 0.05243,
+          "recall": 0.06959,
+          "f": 0.05980337157842976
+        },
+        "0.5mm": {
+          "precision": 0.06235,
+          "recall": 0.08762,
+          "f": 0.07285599786623992
+        },
+        "1.0mm": {
+          "precision": 0.08055,
+          "recall": 0.11174,
+          "f": 0.09361544542097873
+        },
+        "2.0mm": {
+          "precision": 0.1242,
+          "recall": 0.16512,
+          "f": 0.14176623807548736
+        }
+      },
+      "volume": {
+        "iou": 0.17415171085368425,
+        "shared_mm3": 15550.528835468538,
+        "extra_mm3": 73742.4718433194,
+        "missing_mm3": -9.027644409798086e-09
+      }
+    },
+    "convex_hull": {
+      "chamfer_mm": 2.888873186578775,
+      "accuracy": {
+        "mean_mm": 2.2019397938142102,
+        "rms_mm": 3.524180878310281,
+        "median_mm": 0.6083194902455455,
+        "p95_mm": 7.793671943652415,
+        "max_mm": 12.216679053054005
+      },
+      "completeness": {
+        "mean_mm": 3.5758065793433396,
+        "rms_mm": 5.045581614401829,
+        "median_mm": 2.3967907259539887,
+        "p95_mm": 10.289418040698271,
+        "max_mm": 14.920656049738156
+      },
+      "hausdorff_mm": 14.920656049738156,
+      "normal_consistency": 0.7618361596972719,
+      "fscore": {
+        "0.25mm": {
+          "precision": 0.44496,
+          "recall": 0.30882,
+          "f": 0.36459589588474095
+        },
+        "0.5mm": {
+          "precision": 0.49044,
+          "recall": 0.34803,
+          "f": 0.4071411814376185
+        },
+        "1.0mm": {
+          "precision": 0.52844,
+          "recall": 0.37218,
+          "f": 0.43675423419422177
+        },
+        "2.0mm": {
+          "precision": 0.5929,
+          "recall": 0.41729,
+          "f": 0.4898311030598204
+        }
+      },
+      "volume": {
+        "iou": 0.3756950404206443,
+        "shared_mm3": 15550.528835370254,
+        "extra_mm3": 25840.83160932894,
+        "missing_mm3": 8.925599104259163e-08
+      }
+    },
+    "reference_reversed": {
+      "chamfer_mm": 2.4869976587138325,
+      "accuracy": {
+        "mean_mm": 2.4904568290101943,
+        "rms_mm": 3.7216992396624073,
+        "median_mm": 1.4485006520725296,
+        "p95_mm": 8.424802471078774,
+        "max_mm": 14.702448170019316
+      },
+      "completeness": {
+        "mean_mm": 2.483538488417471,
+        "rms_mm": 3.72473247468548,
+        "median_mm": 1.4210768275843477,
+        "p95_mm": 8.435074546707897,
+        "max_mm": 14.739360594157944
+      },
+      "hausdorff_mm": 14.739360594157944,
+      "normal_consistency": 0.6376200851646242,
+      "fscore": {
+        "0.25mm": {
+          "precision": 0.20011,
+          "recall": 0.20187,
+          "f": 0.20098614707199364
+        },
+        "0.5mm": {
+          "precision": 0.27391,
+          "recall": 0.27682,
+          "f": 0.2753573119314365
+        },
+        "1.0mm": {
+          "precision": 0.42659,
+          "recall": 0.43075,
+          "f": 0.42865990738796744
+        },
+        "2.0mm": {
+          "precision": 0.58049,
+          "recall": 0.58526,
+          "f": 0.5828652410894274
+        }
+      },
+      "volume": {
+        "iou": 0.34355967188318787,
+        "shared_mm3": 7952.805812982177,
+        "extra_mm3": 7597.723022477336,
+        "missing_mm3": 7597.723022477334
+      }
+    }
+  },
+  "silhouette_iou": {
+    "side": 0.7183298388380284,
+    "top": 0.8704065676309617,
+    "front": 0.7572846192859398
+  },
+  "section_area": {
+    "layers": {
+      "mean_abs_gap_mm2": 138.0141737033276,
+      "max_abs_gap_mm2": 716.1850575168817,
+      "correlation": 0.8966430068032853
+    },
+    "stations": {
+      "mean_abs_gap_mm2": 104.54304624269295,
+      "max_abs_gap_mm2": 335.34734254240556,
+      "correlation": 0.7550468527010112
+    }
+  },
+  "shape_distribution": {
+    "mine": {
+      "total_variation": 0.020950000000000003,
+      "wasserstein_mm": 0.2709488685914455
+    },
+    "bounding_box": {
+      "total_variation": 0.4027528266282663,
+      "wasserstein_mm": 13.84102944938309
+    },
+    "convex_hull": {
+      "total_variation": 0.16867666666666667,
+      "wasserstein_mm": 4.31688687723775
+    },
+    "reference_reversed": {
+      "total_variation": 0.0,
+      "wasserstein_mm": 1.5791460731644238e-15
+    }
+  },
+  "features": {
+    "mine": {
+      "chimney_outer_dia": 7.0,
+      "chimney_bore_dia": 3.0,
+      "chimney_bore_depth": 11.0,
+      "chimney_x": 27.51,
+      "roof_aft_x": 18.0,
+      "roof_fore_x": 41.5,
+      "roof_length_along_slope": 23.61,
+      "roof_tilt_deg": 5.49,
+      "roof_top_z_at_mid": 37.71,
+      "gunwale_z_at_x3": 13.5,
+      "gunwale_z_at_x15": 13.5,
+      "gunwale_z_at_x30": 13.59,
+      "gunwale_z_at_x45": 15.37,
+      "gunwale_z_at_x57": 18.49,
+      "bow_tip_z": 19.49,
+      "bottom_length": 41.69,
+      "bottom_width": 22.41,
+      "bottom_bow_end_x": 44.33
+    },
+    "reference": {
+      "chimney_outer_dia": 7.0,
+      "chimney_bore_dia": 3.0,
+      "chimney_bore_depth": 11.0,
+      "chimney_x": 25.18,
+      "roof_aft_x": 20.0,
+      "roof_fore_x": 43.5,
+      "roof_length_along_slope": 23.61,
+      "roof_tilt_deg": 5.5,
+      "roof_top_z_at_mid": 39.25,
+      "gunwale_z_at_x3": 10.71,
+      "gunwale_z_at_x15": 11.03,
+      "gunwale_z_at_x30": 13.45,
+      "gunwale_z_at_x45": 23.04,
+      "gunwale_z_at_x57": 26.52,
+      "bow_tip_z": 27.34,
+      "bottom_length": 39.33,
+      "bottom_width": 16.49,
+      "bottom_bow_end_x": 43.37
+    }
+  }
+}

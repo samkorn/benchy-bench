@@ -1,0 +1,28 @@
+[project]
+name = "benchy-bench"
+version = "0.1.0"
+description = "Can a model build a 3DBenchy in CAD from memory? An open eval."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "inspect-ai",
+    "openai",
+    "python-dotenv",
+    "httpx",
+    "numpy",
+    "scipy",
+    "trimesh",
+    "shapely",
+    "networkx",
+    "rtree",
+    "manifold3d",
+    "pyvista",
+    "pillow",
+    "matplotlib",
+    "pyyaml",
+    "inspect-sandboxes>=0.6.1",
+    "modal>=1.5,<1.6",
+    "daytona<2",
+]
+
+[tool.uv]
+package = false

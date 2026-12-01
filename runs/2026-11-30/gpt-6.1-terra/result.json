@@ -1,0 +1,51 @@
+{
+  "slug": "gpt-6.1-terra",
+  "label": "GPT-6.1 Terra",
+  "model": "openai/gpt-6.1-terra",
+  "provider": "openai",
+  "effort": "max",
+  "vision": true,
+  "max_output": 128000,
+  "note": "No GPT-6.2 Terra exists; this is the newest Terra",
+  "status": "scored",
+  "index": 38.17,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T04:20:19",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/gpt-6.1-terra/logs/2026-12-01T09-20-19-00-00_benchy_kLkd5y7eYojS66a84wyUjg.eval",
+  "eval_status": "success",
+  "turns": 28,
+  "ended": "submitted",
+  "spend_seen_usd": 0.4261,
+  "tokens": {
+    "input": 3389,
+    "output": 55434,
+    "reasoning": 46900,
+    "cache_read": 1236606,
+    "cache_write": 77809
+  },
+  "explanation": "index 38.2 (geometry 46, silhouette 19, regions 37)",
+  "valid": true,
+  "components": {
+    "geometry": 0.46210611637001703,
+    "silhouette": 0.19055048595283766,
+    "regions": 0.37497262598604275,
+    "f1": 0.3688477258555685,
+    "iou": 0.2722543960620138,
+    "chamfer": 0.7452162271924687
+  },
+  "problems": [],
+  "best_fit_index": 41.21,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 28.9,
+  "cost_usd": 0.4397,
+  "turned": false,
+  "index_as_submitted": 38.17,
+  "scorer_version": "0.2.0"
+}

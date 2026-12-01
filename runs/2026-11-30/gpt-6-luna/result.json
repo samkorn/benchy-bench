@@ -1,0 +1,53 @@
+{
+  "slug": "gpt-6-luna",
+  "label": "GPT-6 Luna",
+  "model": "openai/gpt-6-luna",
+  "provider": "openai",
+  "effort": "max",
+  "vision": true,
+  "max_output": 128000,
+  "note": "No GPT-6.2 Luna exists; this is the newest Luna",
+  "status": "scored",
+  "index": 22.65,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T04:03:13",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/gpt-6-luna/logs/2026-12-01T09-03-14-00-00_benchy_KCnvuESiqR3C3npaQHtmny.eval",
+  "eval_status": "success",
+  "turns": 20,
+  "ended": "submitted",
+  "spend_seen_usd": 0.0386,
+  "tokens": {
+    "input": 867,
+    "output": 48966,
+    "reasoning": 43074,
+    "cache_read": 796682,
+    "cache_write": 68707
+  },
+  "explanation": "index 22.6 (geometry 33, silhouette 5, regions 17)",
+  "valid": true,
+  "components": {
+    "geometry": 0.3315924263637766,
+    "silhouette": 0.051499125858441276,
+    "regions": 0.16788124124292395,
+    "f1": 0.1905257378299992,
+    "iou": 0.20794162930654903,
+    "chamfer": 0.5963099119547817
+  },
+  "problems": [
+    "scored in a different orientation, which scores higher than the one submitted (X<--X Y<--Y Z<-+Z)"
+  ],
+  "best_fit_index": 37.66,
+  "files": [
+    "benchy.stl",
+    "model.scad"
+  ],
+  "minutes_taken": 8.9,
+  "cost_usd": 0.1418,
+  "turned": true,
+  "index_as_submitted": 21.34,
+  "scorer_version": "0.2.0"
+}

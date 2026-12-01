@@ -1,0 +1,51 @@
+{
+  "slug": "claude-sonnet-5.5",
+  "label": "Claude Sonnet 5.5",
+  "model": "anthropic/claude-sonnet-5.5",
+  "provider": "anthropic",
+  "effort": "max",
+  "vision": true,
+  "max_output": 128000,
+  "note": "",
+  "status": "scored",
+  "index": 38.68,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T03:42:44",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/claude-sonnet-5.5/logs/2026-12-01T08-42-45-00-00_benchy_hgX99Db8XmoAVf4Y5wHzeZ.eval",
+  "eval_status": "success",
+  "turns": 28,
+  "ended": "submitted",
+  "spend_seen_usd": 2.0942,
+  "tokens": {
+    "input": 9590,
+    "output": 143869,
+    "reasoning": 126854,
+    "cache_read": 2867776,
+    "cache_write": 180083
+  },
+  "explanation": "index 38.7 (geometry 45, silhouette 27, regions 35)",
+  "valid": true,
+  "components": {
+    "geometry": 0.45236668666911406,
+    "silhouette": 0.2719419724002576,
+    "regions": 0.3541711509924011,
+    "f1": 0.3228841532873929,
+    "iou": 0.2899639399523783,
+    "chamfer": 0.744251966767571
+  },
+  "problems": [],
+  "best_fit_index": 41.78,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 20.3,
+  "cost_usd": 2.0942,
+  "turned": false,
+  "index_as_submitted": 38.68,
+  "scorer_version": "0.2.0"
+}

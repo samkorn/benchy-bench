@@ -1,0 +1,51 @@
+{
+  "slug": "gemini-4-neon",
+  "label": "Gemini 4 Neon",
+  "model": "google/gemini-4-neon",
+  "provider": "google-vertex/global",
+  "effort": "xhigh",
+  "vision": true,
+  "max_output": 128000,
+  "note": "",
+  "status": "scored",
+  "index": 46.03,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-11-30T22:45:53",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/gemini-4-neon/logs/2026-12-01T03-45-54-00-00_benchy_Yrx4qADSwDoEe5b8DyxPy7.eval",
+  "eval_status": "success",
+  "turns": 28,
+  "ended": "submitted",
+  "spend_seen_usd": 5.3184,
+  "tokens": {
+    "input": 826793,
+    "output": 170373,
+    "reasoning": 103257,
+    "cache_read": 2246309,
+    "cache_write": 0
+  },
+  "explanation": "index 46.0 (geometry 50, silhouette 40, regions 43)",
+  "valid": true,
+  "components": {
+    "geometry": 0.5038115275308476,
+    "silhouette": 0.4002361455429119,
+    "regions": 0.4277278468635823,
+    "f1": 0.41153808017391275,
+    "iou": 0.34507419175898424,
+    "chamfer": 0.7548223106596459
+  },
+  "problems": [],
+  "best_fit_index": 53.6,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 33.5,
+  "cost_usd": 5.4508,
+  "turned": false,
+  "index_as_submitted": 46.03,
+  "scorer_version": "0.2.0"
+}

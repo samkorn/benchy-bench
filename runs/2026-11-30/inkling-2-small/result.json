@@ -1,0 +1,51 @@
+{
+  "slug": "inkling-2-small",
+  "label": "Inkling 2 Small",
+  "model": "thinkingmachines/inkling-2-small",
+  "provider": "fireworks",
+  "effort": "max",
+  "vision": true,
+  "max_output": 128000,
+  "note": "Largest Inkling 2 listed; no first-party endpoint",
+  "status": "scored",
+  "index": 33.33,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T01:19:08",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/inkling-2-small/logs/2026-12-01T06-19-09-00-00_benchy_E2RBkjknAxoiJTuySXUFy3.eval",
+  "eval_status": "success",
+  "turns": 30,
+  "ended": "submitted",
+  "spend_seen_usd": 0.0752,
+  "tokens": {
+    "input": 64000,
+    "output": 39608,
+    "reasoning": 23560,
+    "cache_read": 674112,
+    "cache_write": 0
+  },
+  "explanation": "index 33.3 (geometry 41, silhouette 27, regions 25)",
+  "valid": true,
+  "components": {
+    "geometry": 0.4083373236234819,
+    "silhouette": 0.27360910770075364,
+    "regions": 0.24794326503958808,
+    "f1": 0.2758674090292567,
+    "iou": 0.2599697770056453,
+    "chamfer": 0.6891747848355435
+  },
+  "problems": [],
+  "best_fit_index": 36.79,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 29.0,
+  "cost_usd": 0.079,
+  "turned": false,
+  "index_as_submitted": 33.33,
+  "scorer_version": "0.2.0"
+}

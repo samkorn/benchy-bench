@@ -1,0 +1,51 @@
+{
+  "slug": "gemini-4-carbon",
+  "label": "Gemini 4 Carbon",
+  "model": "google/gemini-4-carbon",
+  "provider": "google-vertex/global",
+  "effort": "high",
+  "vision": true,
+  "max_output": 128000,
+  "note": "Highest effort offered is high",
+  "status": "scored",
+  "index": 59.66,
+  "max_turns": 30,
+  "minutes": 150,
+  "spend_cap_usd": 10.0,
+  "credit_limited": false,
+  "sandbox": "modal",
+  "started": "2026-12-01T01:48:31",
+  "log": "/Users/sam/projects/benchy-bench/runs/2026-11-30/gemini-4-carbon/logs/2026-12-01T06-48-31-00-00_benchy_CGn9H4btQxx5kBybZA8oKn.eval",
+  "eval_status": "success",
+  "turns": 23,
+  "ended": "submitted",
+  "spend_seen_usd": 2.3736,
+  "tokens": {
+    "input": 445050,
+    "output": 165335,
+    "reasoning": 103328,
+    "cache_read": 2073274,
+    "cache_write": 0
+  },
+  "explanation": "index 59.7 (geometry 61, silhouette 54, regions 60)",
+  "valid": true,
+  "components": {
+    "geometry": 0.6145635186120378,
+    "silhouette": 0.5434899076277,
+    "regions": 0.602057485397552,
+    "f1": 0.5757643356450037,
+    "iou": 0.41293819396980447,
+    "chamfer": 0.8549880262213055
+  },
+  "problems": [],
+  "best_fit_index": 62.91,
+  "files": [
+    "benchy.stl",
+    "model.py"
+  ],
+  "minutes_taken": 53.8,
+  "cost_usd": 2.7508,
+  "turned": false,
+  "index_as_submitted": 59.66,
+  "scorer_version": "0.2.0"
+}
