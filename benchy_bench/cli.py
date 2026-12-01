@@ -29,6 +29,8 @@ COMMANDS = (
      "Score an edition's meshes again, after a scorer change"),
     ('report', 'benchy_bench.report',
      "Rebuild an edition's leaderboard from its results"),
+    ('build-reference', 'benchy_bench.reference',
+     "Rebuild the scoring reference from the official 3DBenchy file"),
     ('gallery', 'benchy_bench.gallery',
      "Tile every model's boat from an edition into one picture"),
     ('heatmap', 'benchy_bench.heatmap',
@@ -62,7 +64,7 @@ def main(argv: list[str] | None = None) -> None:
 def usage() -> str:
     """The help text that lists every command."""
     lines = ["usage: benchy-bench <command> [options]", "", "commands:"]
-    lines += [f"  {name:14s} {summary}" for name, _, summary in COMMANDS]
+    lines += [f"  {name:16s} {summary}" for name, _, summary in COMMANDS]
     lines += [
         "",
         "Run `benchy-bench <command> --help` for a command's options."

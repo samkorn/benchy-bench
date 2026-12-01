@@ -33,7 +33,7 @@ reasoning effort.
 | 10 | Claude Opus 5.5 | 37.6 | $2.69 |
 | 11 | Claude Haiku 5.5 | 35.9 | $0.05 |
 | 12 | Inkling 2 Small | 33.3 | $0.08 |
-| 13 | Grok 4.7 | 28.8 | $2.20 |
+| 13 | Grok 4.7 | 28.9 | $2.20 |
 | 14 | Kimi K3.1 Pro | 27.4 | $0.52 |
 | 15 | GLM 5.3 | 26.6 | $2.01 |
 | 16 | GPT-6 Luna | 22.6 | $0.14 |
@@ -187,6 +187,7 @@ its own `--help`.
 | `score` | Score one mesh file against the reference | Nothing |
 | `rescore` | Score an edition's meshes again after a scorer change | Nothing |
 | `report` | Rebuild an edition's leaderboard | Nothing |
+| `build-reference` | Rebuild or check the reference from the official file | Nothing |
 | `gallery` | Tile every model's boat into one picture | Nothing |
 | `heatmap` | Draw where a mesh and the reference disagree | Nothing |
 | `render` | Draw the four standard views of a mesh | Nothing |
@@ -267,6 +268,41 @@ uv run benchy-bench score path/to/benchy.stl
 Details, including how a boat that faces the wrong way is handled, are
 in [docs/scoring.md](docs/scoring.md).
 
+### The reference
+
+The whole benchmark rests on what "the real 3DBenchy" means, so here is
+exactly what a submission is compared with.
+
+The source is the official single-part file from the 3DBenchy project's
+own repository
+([CreativeTools/3DBenchy](https://github.com/CreativeTools/3DBenchy),
+`Single-part/3DBenchy.stl`). It is in this repository, unmodified, as
+[`reference/3DBenchy.stl`](reference/3DBenchy.stl), with its checksum
+recorded and tested. 3DBenchy has been in the public domain since
+February 2025.
+
+That file cannot be scored against as it is. Of its 225,706 triangles,
+552 are collapsed to a line (two of their three corners are the same
+point), and those leave it short of a closed solid, which the volume
+measurement needs. So the reference is built from it by a short, exact
+procedure: merge corners with bit-identical coordinates, drop the
+triangles that then have two corners at the same vertex, and move the
+mesh into the task's frame. There is no tolerance, no hole filling and
+no remeshing, and no vertex moves relative to another, so the surface
+is the official surface. The result is one watertight solid of 225,154
+triangles.
+
+The built mesh is committed as `reference/3DBenchy_canonical.stl`, so
+everyone scores against the same file. To confirm that it is what the
+official file produces:
+
+```bash
+uv run benchy-bench build-reference --check
+```
+
+[reference/README.md](reference/README.md) has the full account,
+including the numbers and why a general mesh-repair tool was not used.
+
 ## Where results go
 
 ```text
@@ -325,7 +361,7 @@ Field-by-field descriptions are in [docs/results.md](docs/results.md).
 - The code is under the [MIT licence](LICENSE). To cite the benchmark,
   see [CITATION.cff](CITATION.cff).
 - 3DBenchy was created by Creative Tools and released into the public
-  domain in 2025. The copy used as the reference is described in
-  [reference/README.md](reference/README.md).
+  domain in 2025. The reference is built from the project's official
+  file; see [reference/README.md](reference/README.md).
 - Built on [Inspect AI](https://inspect.aisi.org.uk/) and
   [inspect-sandboxes](https://pypi.org/project/inspect-sandboxes/).

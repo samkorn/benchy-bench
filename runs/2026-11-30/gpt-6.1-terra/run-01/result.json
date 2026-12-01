@@ -9,7 +9,7 @@
   "note": "No GPT-6.2 Terra exists; this is the newest Terra",
   "repeat": 1,
   "status": "scored",
-  "index": 38.17,
+  "index": 38.2,
   "task_version": "0.1.0",
   "max_turns": 30,
   "minutes": 150,
@@ -29,18 +29,18 @@
     "cache_read": 1236606,
     "cache_write": 77809
   },
-  "explanation": "index 38.2 (geometry 46, silhouette 19, regions 37)",
+  "explanation": "index 38.2 (geometry 46, silhouette 19, regions 38)",
   "valid": true,
   "components": {
-    "geometry": 0.46210611637001703,
-    "silhouette": 0.19055048595283766,
-    "regions": 0.37497262598604275,
-    "f1": 0.3688477258555685,
-    "iou": 0.2722543960620138,
-    "chamfer": 0.7452162271924687
+    "geometry": 0.46223365476047223,
+    "silhouette": 0.19101944408401372,
+    "regions": 0.37569800367542594,
+    "f1": 0.3691615597591108,
+    "iou": 0.27225439707162535,
+    "chamfer": 0.7452850074506805
   },
   "problems": [],
-  "best_fit_index": 41.21,
+  "best_fit_index": 41.23,
   "files": [
     "benchy.stl",
     "model.py"
@@ -48,6 +48,12 @@
   "minutes_taken": 28.9,
   "cost_usd": 0.4397,
   "turned": false,
-  "index_as_submitted": 38.17,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 38.2,
+  "scorer_version": "0.3.0",
+  "index_history": [
+    {
+      "index": 38.17,
+      "scorer_version": "0.2.0"
+    }
+  ]
 }

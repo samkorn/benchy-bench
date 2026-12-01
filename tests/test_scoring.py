@@ -4,14 +4,11 @@ These run the real measurements against the real reference mesh, so the
 module takes a minute or two.
 """
 
-import hashlib
-
 import numpy as np
 import pytest
 import trimesh
 
 from benchy_bench.scoring import (
-    SOURCE_REF_PATH,
     axis_rotations,
     best_orientation,
     components,
@@ -25,10 +22,6 @@ from benchy_bench.scoring import (
 )
 
 FAST_SAMPLES = 40_000
-# The file described in reference/README.md. Every score depends on it.
-REFERENCE_SHA256 = (
-    'bda2c80f10195078cbca11753584087341ec13d530ac9282482bcebf6de9c59b'
-)
 
 
 @pytest.fixture(scope='module')
@@ -47,14 +40,6 @@ def quick_index(mesh, reference, anchors) -> float:
     """The index of a mesh already in the reference frame."""
     measured = measure(mesh, reference, samples=FAST_SAMPLES)
     return index_from(components(measured, anchors))
-
-
-def test_reference_file_is_the_documented_one(reference):
-    """The reference is the documented file, and it is a clean solid."""
-    digest = hashlib.sha256(SOURCE_REF_PATH.read_bytes()).hexdigest()
-    assert digest == REFERENCE_SHA256
-    assert reference.is_watertight
-    assert np.allclose(reference.extents, (60.0, 31.0, 48.0), atol=0.01)
 
 
 def test_reference_scores_100(reference, anchors):

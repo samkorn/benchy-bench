@@ -11,6 +11,14 @@ Score any mesh yourself:
 uv run benchy-bench score path/to/benchy.stl
 ```
 
+## What it is compared with
+
+The reference is the official 3DBenchy file with its 552 collapsed
+triangles removed, which makes it a watertight solid, placed in the
+task's frame. Nothing else about it is changed.
+[reference/README.md](../reference/README.md) describes the build and
+how to check it.
+
 ## Steps
 
 1. **Read the file.** Degenerate triangles are dropped and, if the mesh
@@ -81,11 +89,11 @@ are stored in `reference/anchors.json`:
 
 | Measurement | The block's value |
 |---|---|
-| F-score at 1 mm | 0.093 |
+| F-score at 1 mm | 0.092 |
 | Volume overlap | 0.174 |
 | Chamfer distance | 7.46 mm |
 | Silhouette overlap | 0.629 |
-| Region F-score | 0.086 |
+| Region F-score | 0.085 |
 
 ## The index
 

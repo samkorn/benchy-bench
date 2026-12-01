@@ -40,7 +40,8 @@ Both run on every push and pull request
 | `benchy_bench/rendering.py` | The four-view renderer the models see |
 | `benchy_bench/cli.py` | The `benchy-bench` command |
 | `sandbox/` | The sandbox image and its tool check |
-| `reference/` | The reference mesh and the index's anchors |
+| `benchy_bench/reference.py` | Builds the scoring reference from the official file |
+| `reference/` | The official mesh, the built reference and the index's anchors |
 | `runs/` | Results, one folder per edition |
 | `tests/` | Tests |
 | `docs/` | Longer explanations |

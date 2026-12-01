@@ -8,7 +8,7 @@ this, and how would other models do?) became the benchmark.
 It is kept as a worked example of a submission, not as a benchmark
 result. It was made without the task's budget, sandbox or tools, so its
 score does not belong on a leaderboard. For reference, the current
-scorer gives its mesh an index of 51.8.
+scorer gives its mesh an index of 51.9.
 
 | File | What it is |
 |---|---|

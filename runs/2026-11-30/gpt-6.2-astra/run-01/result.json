@@ -9,7 +9,7 @@
   "note": "",
   "repeat": 1,
   "status": "scored",
-  "index": 48.75,
+  "index": 48.77,
   "task_version": "0.1.0",
   "max_turns": 30,
   "minutes": 150,
@@ -32,12 +32,12 @@
   "explanation": "index 48.8 (geometry 54, silhouette 41, regions 46)",
   "valid": true,
   "components": {
-    "geometry": 0.5377693116412517,
-    "silhouette": 0.4052004668880455,
-    "regions": 0.4586316649425673,
-    "f1": 0.4398229373504434,
-    "iou": 0.36156850438639576,
-    "chamfer": 0.8119164931869162
+    "geometry": 0.5378406418814533,
+    "silhouette": 0.4056822259644256,
+    "regions": 0.4589542558149832,
+    "f1": 0.4399873453036804,
+    "iou": 0.36156832167025044,
+    "chamfer": 0.8119662586704292
   },
   "problems": [],
   "best_fit_index": 53.27,
@@ -48,6 +48,12 @@
   "minutes_taken": 35.0,
   "cost_usd": 3.7248,
   "turned": false,
-  "index_as_submitted": 48.75,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 48.77,
+  "scorer_version": "0.3.0",
+  "index_history": [
+    {
+      "index": 48.75,
+      "scorer_version": "0.2.0"
+    }
+  ]
 }

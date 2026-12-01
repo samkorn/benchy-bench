@@ -33,9 +33,8 @@ from PIL import Image, ImageDraw
 from scipy.spatial import cKDTree
 
 from benchy_bench.config import REFERENCE_DIR
+from benchy_bench.reference import REF_PATH, build_reference
 
-SOURCE_REF_PATH = REFERENCE_DIR / '3DBenchy.stl'
-REF_PATH = REFERENCE_DIR / '3DBenchy_canonical.stl'
 ANCHOR_PATH = REFERENCE_DIR / 'anchors.json'
 
 SAMPLES = 200_000
@@ -44,8 +43,10 @@ INDEX_THRESHOLD = 1.0
 WEIGHTS = {'geometry': 0.5, 'silhouette': 0.2, 'regions': 0.3}
 MAX_FILE_BYTES = 300 * 1024 * 1024
 # Bump when a change can move an index, so old and new scores can be told
-# apart. 0.2.0: the pose is chosen by the index, not by a distance check.
-SCORER_VERSION = '0.2.0'
+# apart.
+# 0.2.0: the pose is chosen by the index, not by a distance check.
+# 0.3.0: the reference is built from the official 3DBenchy file.
+SCORER_VERSION = '0.3.0'
 # How many turned poses are scored in full, and by how many index points
 # one must beat the submitted pose to replace it.
 TURN_SHORTLIST = 3
@@ -225,27 +226,8 @@ def summary_line(result: dict) -> str:
 def load_reference() -> trimesh.Trimesh:
     """The reference mesh in the task's frame, built on first use."""
     if not REF_PATH.exists():
-        build_canonical_reference()
+        build_reference().export(REF_PATH)
     return trimesh.load(REF_PATH, force='mesh')
-
-
-def build_canonical_reference() -> None:
-    """Seat the stock mesh and point its bow along +X.
-
-    The bow is the tall, narrow end: of the two ends, it is the one whose
-    outer 15 percent of length reaches higher.
-    """
-    mesh = trimesh.load(SOURCE_REF_PATH, force='mesh')
-    seat(mesh)
-    length = mesh.extents[0]
-    low_end = mesh.vertices[mesh.vertices[:, 0] < 0.15 * length][:, 2].max()
-    high_end = mesh.vertices[mesh.vertices[:, 0] > 0.85 * length][:, 2].max()
-    if low_end > high_end:
-        mesh.apply_transform(
-            trimesh.transformations.rotation_matrix(np.pi, [0, 0, 1])
-        )
-        seat(mesh)
-    mesh.export(REF_PATH)
 
 
 def load_anchors() -> dict:

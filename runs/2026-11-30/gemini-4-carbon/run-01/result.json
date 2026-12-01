@@ -9,7 +9,7 @@
   "note": "Highest effort offered is high",
   "repeat": 1,
   "status": "scored",
-  "index": 59.66,
+  "index": 59.69,
   "task_version": "0.1.0",
   "max_turns": 30,
   "minutes": 150,
@@ -32,15 +32,15 @@
   "explanation": "index 59.7 (geometry 61, silhouette 54, regions 60)",
   "valid": true,
   "components": {
-    "geometry": 0.6145635186120378,
-    "silhouette": 0.5434899076277,
-    "regions": 0.602057485397552,
-    "f1": 0.5757643356450037,
-    "iou": 0.41293819396980447,
-    "chamfer": 0.8549880262213055
+    "geometry": 0.6146443317952944,
+    "silhouette": 0.5439412707955158,
+    "regions": 0.60269118662742,
+    "f1": 0.5760073852976508,
+    "iou": 0.4129379802122572,
+    "chamfer": 0.8549876298759752
   },
   "problems": [],
-  "best_fit_index": 62.91,
+  "best_fit_index": 62.94,
   "files": [
     "benchy.stl",
     "model.py"
@@ -48,6 +48,12 @@
   "minutes_taken": 53.8,
   "cost_usd": 2.7508,
   "turned": false,
-  "index_as_submitted": 59.66,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 59.69,
+  "scorer_version": "0.3.0",
+  "index_history": [
+    {
+      "index": 59.66,
+      "scorer_version": "0.2.0"
+    }
+  ]
 }

@@ -9,7 +9,7 @@
   "note": "",
   "repeat": 1,
   "status": "scored",
-  "index": 54.5,
+  "index": 54.53,
   "task_version": "0.1.0",
   "max_turns": 30,
   "minutes": 150,
@@ -29,18 +29,18 @@
     "cache_read": 1618349,
     "cache_write": 188250
   },
-  "explanation": "index 54.5 (geometry 61, silhouette 37, regions 55)",
+  "explanation": "index 54.5 (geometry 61, silhouette 37, regions 56)",
   "valid": true,
   "components": {
-    "geometry": 0.6077969149285818,
-    "silhouette": 0.3733971349341197,
-    "regions": 0.5547786601549978,
-    "f1": 0.5615264599525408,
-    "iou": 0.42288857679163966,
-    "chamfer": 0.838975708041565
+    "geometry": 0.6078386272664256,
+    "silhouette": 0.37386111755054596,
+    "regions": 0.5554107349547729,
+    "f1": 0.5616685711065622,
+    "iou": 0.4228884233392407,
+    "chamfer": 0.8389588873534739
   },
   "problems": [],
-  "best_fit_index": 56.62,
+  "best_fit_index": 56.63,
   "files": [
     "benchy.stl",
     "model.py"
@@ -48,6 +48,12 @@
   "minutes_taken": 38.7,
   "cost_usd": 8.9016,
   "turned": false,
-  "index_as_submitted": 54.5,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 54.53,
+  "scorer_version": "0.3.0",
+  "index_history": [
+    {
+      "index": 54.5,
+      "scorer_version": "0.2.0"
+    }
+  ]
 }

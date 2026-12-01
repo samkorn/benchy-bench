@@ -32,15 +32,15 @@
   "explanation": "index 38.7 (geometry 45, silhouette 27, regions 35)",
   "valid": true,
   "components": {
-    "geometry": 0.45236668666911406,
-    "silhouette": 0.2719419724002576,
-    "regions": 0.3541711509924011,
-    "f1": 0.3228841532873929,
-    "iou": 0.2899639399523783,
-    "chamfer": 0.744251966767571
+    "geometry": 0.4523753680251886,
+    "silhouette": 0.27207082407940525,
+    "regions": 0.3541515450395821,
+    "f1": 0.32289045445382786,
+    "iou": 0.28996377134571977,
+    "chamfer": 0.7442718782760182
   },
   "problems": [],
-  "best_fit_index": 41.78,
+  "best_fit_index": 41.77,
   "files": [
     "benchy.stl",
     "model.py"
@@ -49,5 +49,5 @@
   "cost_usd": 2.0942,
   "turned": false,
   "index_as_submitted": 38.68,
-  "scorer_version": "0.2.0"
+  "scorer_version": "0.3.0"
 }

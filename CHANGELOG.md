@@ -13,7 +13,7 @@ two numbers can be compared:
 
 ## 0.2.0 (2026-12-01)
 
-Task 0.2.0, scorer 0.2.0.
+Task 0.2.0, scorer 0.3.0.
 
 ### Task
 
@@ -32,7 +32,13 @@ Task 0.2.0, scorer 0.2.0.
   turned pose is now scored in full and kept only if it beats the
   submitted pose by more than 1 point.
 - Edition 2026-11-30 was scored again. Grok 4.7 moved from 26.86 to
-  28.83; the other 15 scored meshes were unchanged.
+  28.83; the other 15 scored meshes were unchanged. (Scorer 0.2.0.)
+- Changed: the reference is now built from the official 3DBenchy file
+  by `benchy-bench build-reference`, which removes its 552 collapsed
+  triangles and nothing else. It replaces the copy bundled with Bambu
+  Studio, which is the same mesh to within 0.000016 mm. Both editions
+  were scored again: no index moved by more than 0.03, and no rank
+  changed. (Scorer 0.3.0.)
 
 ### Harness
 

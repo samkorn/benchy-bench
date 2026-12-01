@@ -9,7 +9,7 @@
   "note": "Most capable Muse model listed",
   "repeat": 1,
   "status": "scored",
-  "index": 39.58,
+  "index": 39.6,
   "task_version": "0.1.0",
   "max_turns": 30,
   "minutes": 150,
@@ -32,15 +32,15 @@
   "explanation": "index 39.6 (geometry 43, silhouette 40, regions 33)",
   "valid": true,
   "components": {
-    "geometry": 0.4328781232410697,
-    "silhouette": 0.40235996167388294,
-    "regions": 0.3296935280243622,
-    "f1": 0.3066553883047116,
-    "iou": 0.272362301870161,
-    "chamfer": 0.7196166795483364
+    "geometry": 0.4329225241150894,
+    "silhouette": 0.4024345453676968,
+    "regions": 0.3301115014249547,
+    "f1": 0.3068318129109018,
+    "iou": 0.2723623767877654,
+    "chamfer": 0.719573382646601
   },
   "problems": [],
-  "best_fit_index": 44.59,
+  "best_fit_index": 44.68,
   "files": [
     "benchy.stl",
     "model.py"
@@ -48,6 +48,12 @@
   "minutes_taken": 13.7,
   "cost_usd": 1.4839,
   "turned": false,
-  "index_as_submitted": 39.58,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 39.6,
+  "scorer_version": "0.3.0",
+  "index_history": [
+    {
+      "index": 39.58,
+      "scorer_version": "0.2.0"
+    }
+  ]
 }

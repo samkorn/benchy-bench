@@ -32,12 +32,12 @@
   "explanation": "index 26.6 (geometry 31, silhouette 19, regions 24)",
   "valid": true,
   "components": {
-    "geometry": 0.31314732275091856,
-    "silhouette": 0.19422166714983385,
-    "regions": 0.23540078051209504,
-    "f1": 0.21422370317547593,
-    "iou": 0.0913422160258801,
-    "chamfer": 0.6338760490513997
+    "geometry": 0.313142954875826,
+    "silhouette": 0.19430030380840013,
+    "regions": 0.23519633776058585,
+    "f1": 0.2142688342706871,
+    "iou": 0.09134230082046732,
+    "chamfer": 0.6338177295363235
   },
   "problems": [
     "scored in a different orientation, which scores higher than the one submitted (X<--X Y<--Y Z<-+Z)"
@@ -50,6 +50,6 @@
   "minutes_taken": 38.2,
   "cost_usd": 2.0079,
   "turned": true,
-  "index_as_submitted": 23.42,
-  "scorer_version": "0.2.0"
+  "index_as_submitted": 23.45,
+  "scorer_version": "0.3.0"
 }
