@@ -16,13 +16,26 @@ slicer. It is 11,257,784 bytes, with SHA-256
 NTI Group, released it into the public domain, so it may be copied and
 redistributed freely. The project's home is <https://www.3dbenchy.com/>.
 
-This copy is not byte-for-byte the file in the project's own repository
-(`Single-part/3DBenchy.stl` in
-<https://github.com/CreativeTools/3DBenchy>, 11,285,384 bytes): the
-slicer's copy is 27,600 bytes shorter, which is 552 fewer triangles out
-of about 225,000. The two have not been compared geometrically. Moving
-the benchmark to the official file would mean recalibrating the anchors
-and scoring every edition again.
+## How it relates to the official file
+
+The project's own repository holds `Single-part/3DBenchy.stl`
+(<https://github.com/CreativeTools/3DBenchy>, commit `b542785`,
+11,285,384 bytes, SHA-256
+`6ab57f1c3f8e86bc3cbd302c6fa6270acf06277c6335454e922419c25d42e97e`).
+The copy here is that mesh, cleaned up. Compared on 2026-12-01:
+
+- **Same shape.** Both files have the same 112,569 vertices. Once the
+  official file is turned half a turn about Z (the two face opposite
+  ways), every vertex lies within 0.000015 mm of its counterpart.
+- **552 fewer triangles.** The official file has 563 triangles with no
+  area and 9 duplicated ones. They add no surface, but they leave 502
+  edges shared by more than two triangles, so the official file is not
+  a watertight solid. This copy has 11 zero-area triangles, no
+  duplicates and no such edges, and is watertight.
+
+The cleaned copy is used because the scorer needs a proper solid for
+exact volume overlap, and the cleaning changes nothing a score could
+see.
 
 ## The task's frame
 

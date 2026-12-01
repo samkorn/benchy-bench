@@ -75,13 +75,12 @@ class Episode:
 def main(argv: list[str] | None = None) -> None:
     """Run models through the task and score what they build."""
     args = parse_args(argv)
-    prepare_environment()
-    require_api_key()
-
     if args.smoke:
         entries = [SMOKE]
     else:
         entries = select(load_lineup(args.lineup), args.only)
+    prepare_environment()
+    require_api_key()
     folder = edition_dir(args.edition or default_edition(args.smoke))
     folder.mkdir(parents=True, exist_ok=True)
 

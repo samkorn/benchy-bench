@@ -42,9 +42,9 @@ def main(argv: list[str] | None = None) -> None:
         help="comma-separated slugs: check just these models"
     )
     args = parser.parse_args(argv)
+    entries = select(load_lineup(args.lineup), args.only)
     prepare_environment()
     require_api_key()
-    entries = select(load_lineup(args.lineup), args.only)
     failed = asyncio.run(check_models(entries))
     if failed:
         raise SystemExit(f"{failed} of {len(entries)} models failed")
