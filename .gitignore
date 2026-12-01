@@ -1,0 +1,24 @@
+# Secrets and local environments.
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Console output of a sweep. Everything in it is also in the results.
+*.log
+
+# Inspect's default log folder. Each run's own logs/ folder is kept: it
+# is the full transcript of the run.
+/logs/
+
+# What each run leaves behind (transcripts, meshes, renders) is large
+# and is not kept in this repository. Published editions live in
+# https://github.com/samkorn/benchy-bench-runs, which can be cloned into
+# runs/. Each edition's small summaries are committed under results/.
+/runs/
+
+# Summaries of scratch editions (`benchy-bench run --smoke`).
+results/smoke/

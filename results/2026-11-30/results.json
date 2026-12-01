@@ -1,0 +1,1469 @@
+{
+  "edition": "2026-11-30",
+  "models": [
+    {
+      "slug": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "model": "google/gemini-4-carbon",
+      "provider": "google-vertex/global",
+      "effort": "high",
+      "vision": true,
+      "note": "Highest effort offered is high",
+      "runs": 1,
+      "index": 59.69,
+      "index_std": null,
+      "index_min": 59.69,
+      "index_max": 59.69,
+      "indices": [
+        59.69
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.614644,
+        "silhouette": 0.543941,
+        "regions": 0.602691
+      },
+      "turns": 23.0,
+      "cost_usd": 2.7508,
+      "cost_total_usd": 2.7508,
+      "minutes": 53.8,
+      "representative_run": 1
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "model": "openai/gpt-6.2-sol",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 54.66,
+      "index_std": null,
+      "index_min": 54.66,
+      "index_max": 54.66,
+      "indices": [
+        54.66
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.585366,
+        "silhouette": 0.459924,
+        "regions": 0.539705
+      },
+      "turns": 20.0,
+      "cost_usd": 0.7368,
+      "cost_total_usd": 0.7368,
+      "minutes": 19.8,
+      "representative_run": 1
+    },
+    {
+      "slug": "claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "model": "anthropic/claude-fable-5.2",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 54.53,
+      "index_std": null,
+      "index_min": 54.53,
+      "index_max": 54.53,
+      "indices": [
+        54.53
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.607839,
+        "silhouette": 0.373861,
+        "regions": 0.555411
+      },
+      "turns": 13.0,
+      "cost_usd": 8.9016,
+      "cost_total_usd": 8.9016,
+      "minutes": 38.7,
+      "representative_run": 1
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "model": "google/gemini-4-hydrogen",
+      "provider": "google-vertex/global",
+      "effort": "xhigh",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 50.98,
+      "index_std": null,
+      "index_min": 50.98,
+      "index_max": 50.98,
+      "indices": [
+        50.98
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.56053,
+        "silhouette": 0.412914,
+        "regions": 0.489884
+      },
+      "turns": 21.0,
+      "cost_usd": 1.5658,
+      "cost_total_usd": 1.5658,
+      "minutes": 17.7,
+      "representative_run": 1
+    },
+    {
+      "slug": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "model": "openai/gpt-6.2-astra",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 48.77,
+      "index_std": null,
+      "index_min": 48.77,
+      "index_max": 48.77,
+      "indices": [
+        48.77
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.537841,
+        "silhouette": 0.405682,
+        "regions": 0.458954
+      },
+      "turns": 21.0,
+      "cost_usd": 3.7248,
+      "cost_total_usd": 3.7248,
+      "minutes": 35.0,
+      "representative_run": 1
+    },
+    {
+      "slug": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "model": "google/gemini-4-neon",
+      "provider": "google-vertex/global",
+      "effort": "xhigh",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 46.04,
+      "index_std": null,
+      "index_min": 46.04,
+      "index_max": 46.04,
+      "indices": [
+        46.04
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.503809,
+        "silhouette": 0.400604,
+        "regions": 0.427802
+      },
+      "turns": 28.0,
+      "cost_usd": 5.4508,
+      "cost_total_usd": 5.4508,
+      "minutes": 33.5,
+      "representative_run": 1
+    },
+    {
+      "slug": "muse-wonder",
+      "label": "Muse Wonder",
+      "model": "meta/muse-wonder",
+      "provider": "meta",
+      "effort": "max",
+      "vision": true,
+      "note": "Most capable Muse model listed",
+      "runs": 1,
+      "index": 39.6,
+      "index_std": null,
+      "index_min": 39.6,
+      "index_max": 39.6,
+      "indices": [
+        39.6
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.432923,
+        "silhouette": 0.402435,
+        "regions": 0.330112
+      },
+      "turns": 19.0,
+      "cost_usd": 1.4839,
+      "cost_total_usd": 1.4839,
+      "minutes": 13.7,
+      "representative_run": 1
+    },
+    {
+      "slug": "claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "model": "anthropic/claude-sonnet-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 38.68,
+      "index_std": null,
+      "index_min": 38.68,
+      "index_max": 38.68,
+      "indices": [
+        38.68
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.452375,
+        "silhouette": 0.272071,
+        "regions": 0.354152
+      },
+      "turns": 28.0,
+      "cost_usd": 2.0942,
+      "cost_total_usd": 2.0942,
+      "minutes": 20.3,
+      "representative_run": 1
+    },
+    {
+      "slug": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "model": "openai/gpt-6.1-terra",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "note": "No GPT-6.2 Terra exists; this is the newest Terra",
+      "runs": 1,
+      "index": 38.2,
+      "index_std": null,
+      "index_min": 38.2,
+      "index_max": 38.2,
+      "indices": [
+        38.2
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.462234,
+        "silhouette": 0.191019,
+        "regions": 0.375698
+      },
+      "turns": 28.0,
+      "cost_usd": 0.4397,
+      "cost_total_usd": 0.4397,
+      "minutes": 28.9,
+      "representative_run": 1
+    },
+    {
+      "slug": "claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "model": "anthropic/claude-opus-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 37.58,
+      "index_std": null,
+      "index_min": 37.58,
+      "index_max": 37.58,
+      "indices": [
+        37.58
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.462632,
+        "silhouette": 0.138605,
+        "regions": 0.389365
+      },
+      "turns": 19.0,
+      "cost_usd": 2.6921,
+      "cost_total_usd": 2.6921,
+      "minutes": 21.7,
+      "representative_run": 1
+    },
+    {
+      "slug": "claude-haiku-5.5",
+      "label": "Claude Haiku 5.5",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 35.91,
+      "index_std": null,
+      "index_min": 35.91,
+      "index_max": 35.91,
+      "indices": [
+        35.91
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.410315,
+        "silhouette": 0.394162,
+        "regions": 0.250395
+      },
+      "turns": 8.0,
+      "cost_usd": 0.0507,
+      "cost_total_usd": 0.0507,
+      "minutes": 7.5,
+      "representative_run": 1
+    },
+    {
+      "slug": "inkling-2-small",
+      "label": "Inkling 2 Small",
+      "model": "thinkingmachines/inkling-2-small",
+      "provider": "fireworks",
+      "effort": "max",
+      "vision": true,
+      "note": "Largest Inkling 2 listed; no first-party endpoint",
+      "runs": 1,
+      "index": 33.33,
+      "index_std": null,
+      "index_min": 33.33,
+      "index_max": 33.33,
+      "indices": [
+        33.33
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.408269,
+        "silhouette": 0.273684,
+        "regions": 0.248208
+      },
+      "turns": 30.0,
+      "cost_usd": 0.079,
+      "cost_total_usd": 0.079,
+      "minutes": 29.0,
+      "representative_run": 1
+    },
+    {
+      "slug": "grok-4.7",
+      "label": "Grok 4.7",
+      "model": "x-ai/grok-4.7",
+      "provider": "xai",
+      "effort": "xhigh",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 28.85,
+      "index_std": null,
+      "index_min": 28.85,
+      "index_max": 28.85,
+      "indices": [
+        28.85
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.362948,
+        "silhouette": 0.265385,
+        "regions": 0.17983
+      },
+      "turns": 26.0,
+      "cost_usd": 2.2033,
+      "cost_total_usd": 2.2033,
+      "minutes": 31.1,
+      "representative_run": 1
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "moonshotai/mxfp4",
+      "effort": "max",
+      "vision": true,
+      "note": "",
+      "runs": 1,
+      "index": 27.4,
+      "index_std": null,
+      "index_min": 27.4,
+      "index_max": 27.4,
+      "indices": [
+        27.4
+      ],
+      "delivered": 1,
+      "turned": 0,
+      "components": {
+        "geometry": 0.369891,
+        "silhouette": 0.200683,
+        "regions": 0.163116
+      },
+      "turns": 17.0,
+      "cost_usd": 0.516,
+      "cost_total_usd": 0.516,
+      "minutes": 28.3,
+      "representative_run": 1
+    },
+    {
+      "slug": "glm-5.3",
+      "label": "GLM 5.3",
+      "model": "z-ai/glm-5.3",
+      "provider": "z-ai/fp8",
+      "effort": "max",
+      "vision": false,
+      "note": "Text-only model: no rendered images",
+      "runs": 1,
+      "index": 26.6,
+      "index_std": null,
+      "index_min": 26.6,
+      "index_max": 26.6,
+      "indices": [
+        26.6
+      ],
+      "delivered": 1,
+      "turned": 1,
+      "components": {
+        "geometry": 0.313143,
+        "silhouette": 0.1943,
+        "regions": 0.235196
+      },
+      "turns": 25.0,
+      "cost_usd": 2.0079,
+      "cost_total_usd": 2.0079,
+      "minutes": 38.2,
+      "representative_run": 1
+    },
+    {
+      "slug": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "note": "No GPT-6.2 Luna exists; this is the newest Luna",
+      "runs": 1,
+      "index": 22.64,
+      "index_std": null,
+      "index_min": 22.64,
+      "index_max": 22.64,
+      "indices": [
+        22.64
+      ],
+      "delivered": 1,
+      "turned": 1,
+      "components": {
+        "geometry": 0.331462,
+        "silhouette": 0.051562,
+        "regions": 0.167776
+      },
+      "turns": 20.0,
+      "cost_usd": 0.1418,
+      "cost_total_usd": 0.1418,
+      "minutes": 8.9,
+      "representative_run": 1
+    },
+    {
+      "slug": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro (0813)",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider": "together",
+      "effort": "max",
+      "vision": false,
+      "note": "Text-only model: no rendered images; served by Together",
+      "runs": 1,
+      "index": 0.0,
+      "index_std": null,
+      "index_min": 0.0,
+      "index_max": 0.0,
+      "indices": [
+        0.0
+      ],
+      "delivered": 0,
+      "turned": 0,
+      "components": {
+        "geometry": 0.0,
+        "silhouette": 0.0,
+        "regions": 0.0
+      },
+      "turns": 30.0,
+      "cost_usd": 0.239,
+      "cost_total_usd": 0.239,
+      "minutes": 6.8,
+      "representative_run": 1
+    }
+  ],
+  "episodes": [
+    {
+      "slug": "claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "model": "anthropic/claude-fable-5.2",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 54.53,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-11-30T21:23:54",
+      "log": "runs/2026-11-30/claude-fable-5.2/run-01/logs/2026-12-01T02-23-56-00-00_benchy_Kd4qHTqnXZ6omJeiBJdrkq.eval",
+      "eval_status": "success",
+      "turns": 13,
+      "ended": "submitted",
+      "spend_seen_usd": 8.5007,
+      "tokens": {
+        "input": 9557,
+        "output": 165475,
+        "reasoning": 149065,
+        "cache_read": 1618349,
+        "cache_write": 188250
+      },
+      "explanation": "index 54.5 (geometry 61, silhouette 37, regions 56)",
+      "valid": true,
+      "components": {
+        "geometry": 0.6078386272664256,
+        "silhouette": 0.37386111755054596,
+        "regions": 0.5554107349547729,
+        "f1": 0.5616685711065622,
+        "iou": 0.4228884233392407,
+        "chamfer": 0.8389588873534739
+      },
+      "problems": [],
+      "best_fit_index": 56.63,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 38.7,
+      "cost_usd": 8.9016,
+      "turned": false,
+      "index_as_submitted": 54.53,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 54.5,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "claude-haiku-5.5",
+      "label": "Claude Haiku 5.5",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 35.91,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T04:12:29",
+      "log": "runs/2026-11-30/claude-haiku-5.5/run-01/logs/2026-12-01T09-12-30-00-00_benchy_YPjH5uGvcXL5mELdoUYDRn.eval",
+      "eval_status": "success",
+      "turns": 8,
+      "ended": "submitted",
+      "spend_seen_usd": 0.0416,
+      "tokens": {
+        "input": 3830,
+        "output": 76018,
+        "reasoning": 70148,
+        "cache_read": 312707,
+        "cache_write": 73379
+      },
+      "explanation": "index 35.9 (geometry 41, silhouette 39, regions 25)",
+      "valid": true,
+      "components": {
+        "geometry": 0.41031494946297603,
+        "silhouette": 0.39416201561316444,
+        "regions": 0.2503945565332384,
+        "f1": 0.31540374136996135,
+        "iou": 0.2487719503487723,
+        "chamfer": 0.6667691566701944
+      },
+      "problems": [],
+      "best_fit_index": 35.25,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 7.5,
+      "cost_usd": 0.0507,
+      "turned": false,
+      "index_as_submitted": 35.91,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 35.9,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "model": "anthropic/claude-opus-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 37.58,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T02:42:40",
+      "log": "runs/2026-11-30/claude-opus-5.5/run-01/logs/2026-12-01T07-42-40-00-00_benchy_ToQp6kUvgThrouNGuiqyAG.eval",
+      "eval_status": "success",
+      "turns": 19,
+      "ended": "submitted",
+      "spend_seen_usd": 2.6044,
+      "tokens": {
+        "input": 11500,
+        "output": 90755,
+        "reasoning": 81933,
+        "cache_read": 1367990,
+        "cache_write": 111487
+      },
+      "explanation": "index 37.6 (geometry 46, silhouette 14, regions 39)",
+      "valid": true,
+      "components": {
+        "geometry": 0.4626317116100826,
+        "silhouette": 0.13860495350337027,
+        "regions": 0.3893647670563563,
+        "f1": 0.3734993800150623,
+        "iou": 0.25747299529286494,
+        "chamfer": 0.7569227595223205
+      },
+      "problems": [],
+      "best_fit_index": 40.45,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 21.7,
+      "cost_usd": 2.6921,
+      "turned": false,
+      "index_as_submitted": 37.58,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 37.6,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "model": "anthropic/claude-sonnet-5.5",
+      "provider": "anthropic",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 38.68,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T03:42:44",
+      "log": "runs/2026-11-30/claude-sonnet-5.5/run-01/logs/2026-12-01T08-42-45-00-00_benchy_hgX99Db8XmoAVf4Y5wHzeZ.eval",
+      "eval_status": "success",
+      "turns": 28,
+      "ended": "submitted",
+      "spend_seen_usd": 2.0942,
+      "tokens": {
+        "input": 9590,
+        "output": 143869,
+        "reasoning": 126854,
+        "cache_read": 2867776,
+        "cache_write": 180083
+      },
+      "explanation": "index 38.7 (geometry 45, silhouette 27, regions 35)",
+      "valid": true,
+      "components": {
+        "geometry": 0.4523753680251886,
+        "silhouette": 0.27207082407940525,
+        "regions": 0.3541515450395821,
+        "f1": 0.32289045445382786,
+        "iou": 0.28996377134571977,
+        "chamfer": 0.7442718782760182
+      },
+      "problems": [],
+      "best_fit_index": 41.77,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 20.3,
+      "cost_usd": 2.0942,
+      "turned": false,
+      "index_as_submitted": 38.68,
+      "scorer_version": "0.3.0"
+    },
+    {
+      "slug": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro (0813)",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider": "together",
+      "effort": "max",
+      "vision": false,
+      "max_output": 128000,
+      "note": "Text-only model: no rendered images; served by Together",
+      "repeat": 1,
+      "status": "scored",
+      "index": 0.0,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T00:33:42",
+      "log": "runs/2026-11-30/deepseek-v4-pro/run-01/logs/2026-12-01T05-33-43-00-00_benchy_7M8QgVYdJuZTxLwygfiVus.eval",
+      "eval_status": "success",
+      "turns": 30,
+      "ended": "turn budget used",
+      "spend_seen_usd": 0.239,
+      "tokens": {
+        "input": 42328,
+        "output": 38841,
+        "reasoning": 24383,
+        "cache_read": 549788,
+        "cache_write": 0
+      },
+      "explanation": "No mesh was left at /home/agent/out/benchy.stl.",
+      "valid": false,
+      "files": [
+        "hull_test.stl",
+        "hull_test5.stl",
+        "hull_test6.stl"
+      ],
+      "minutes_taken": 6.8,
+      "cost_usd": 0.239
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "model": "google/gemini-4-carbon",
+      "provider": "google-vertex/global",
+      "effort": "high",
+      "vision": true,
+      "max_output": 128000,
+      "note": "Highest effort offered is high",
+      "repeat": 1,
+      "status": "scored",
+      "index": 59.69,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T01:48:31",
+      "log": "runs/2026-11-30/gemini-4-carbon/run-01/logs/2026-12-01T06-48-31-00-00_benchy_CGn9H4btQxx5kBybZA8oKn.eval",
+      "eval_status": "success",
+      "turns": 23,
+      "ended": "submitted",
+      "spend_seen_usd": 2.3736,
+      "tokens": {
+        "input": 445050,
+        "output": 165335,
+        "reasoning": 103328,
+        "cache_read": 2073274,
+        "cache_write": 0
+      },
+      "explanation": "index 59.7 (geometry 61, silhouette 54, regions 60)",
+      "valid": true,
+      "components": {
+        "geometry": 0.6146443317952944,
+        "silhouette": 0.5439412707955158,
+        "regions": 0.60269118662742,
+        "f1": 0.5760073852976508,
+        "iou": 0.4129379802122572,
+        "chamfer": 0.8549876298759752
+      },
+      "problems": [],
+      "best_fit_index": 62.94,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 53.8,
+      "cost_usd": 2.7508,
+      "turned": false,
+      "index_as_submitted": 59.69,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 59.66,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "model": "google/gemini-4-hydrogen",
+      "provider": "google-vertex/global",
+      "effort": "xhigh",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 50.98,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T03:24:40",
+      "log": "runs/2026-11-30/gemini-4-hydrogen/run-01/logs/2026-12-01T08-24-40-00-00_benchy_BpMzNLvMbtKFUjW6qFCC9x.eval",
+      "eval_status": "success",
+      "turns": 21,
+      "ended": "submitted",
+      "spend_seen_usd": 1.5109,
+      "tokens": {
+        "input": 179937,
+        "output": 152208,
+        "reasoning": 93064,
+        "cache_read": 2057963,
+        "cache_write": 0
+      },
+      "explanation": "index 51.0 (geometry 56, silhouette 41, regions 49)",
+      "valid": true,
+      "components": {
+        "geometry": 0.560530317301883,
+        "silhouette": 0.4129141047979751,
+        "regions": 0.48988389538966304,
+        "f1": 0.49660859950906366,
+        "iou": 0.3530895709198782,
+        "chamfer": 0.8318927814767069
+      },
+      "problems": [],
+      "best_fit_index": 57.27,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 17.7,
+      "cost_usd": 1.5658,
+      "turned": false,
+      "index_as_submitted": 50.98,
+      "scorer_version": "0.3.0"
+    },
+    {
+      "slug": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "model": "google/gemini-4-neon",
+      "provider": "google-vertex/global",
+      "effort": "xhigh",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 46.04,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-11-30T22:45:53",
+      "log": "runs/2026-11-30/gemini-4-neon/run-01/logs/2026-12-01T03-45-54-00-00_benchy_Yrx4qADSwDoEe5b8DyxPy7.eval",
+      "eval_status": "success",
+      "turns": 28,
+      "ended": "submitted",
+      "spend_seen_usd": 5.3184,
+      "tokens": {
+        "input": 826793,
+        "output": 170373,
+        "reasoning": 103257,
+        "cache_read": 2246309,
+        "cache_write": 0
+      },
+      "explanation": "index 46.0 (geometry 50, silhouette 40, regions 43)",
+      "valid": true,
+      "components": {
+        "geometry": 0.5038094155845406,
+        "silhouette": 0.4006042739671125,
+        "regions": 0.42780211389022627,
+        "f1": 0.4114971812945334,
+        "iou": 0.3450738736701685,
+        "chamfer": 0.75485719178892
+      },
+      "problems": [],
+      "best_fit_index": 53.58,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 33.5,
+      "cost_usd": 5.4508,
+      "turned": false,
+      "index_as_submitted": 46.04,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 46.03,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "glm-5.3",
+      "label": "GLM 5.3",
+      "model": "z-ai/glm-5.3",
+      "provider": "z-ai/fp8",
+      "effort": "max",
+      "vision": false,
+      "max_output": 128000,
+      "note": "Text-only model: no rendered images",
+      "repeat": 1,
+      "status": "scored",
+      "index": 26.6,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T00:40:38",
+      "log": "runs/2026-11-30/glm-5.3/run-01/logs/2026-12-01T05-40-38-00-00_benchy_GyHLPknp9oWhyPMwoCWr2v.eval",
+      "eval_status": "success",
+      "turns": 25,
+      "ended": "submitted",
+      "spend_seen_usd": 1.8515,
+      "tokens": {
+        "input": 191698,
+        "output": 178721,
+        "reasoning": 166166,
+        "cache_read": 3503872,
+        "cache_write": 0
+      },
+      "explanation": "index 26.6 (geometry 31, silhouette 19, regions 24)",
+      "valid": true,
+      "components": {
+        "geometry": 0.313142954875826,
+        "silhouette": 0.19430030380840013,
+        "regions": 0.23519633776058585,
+        "f1": 0.2142688342706871,
+        "iou": 0.09134230082046732,
+        "chamfer": 0.6338177295363235
+      },
+      "problems": [
+        "scored in a different orientation, which scores higher than the one submitted (X<--X Y<--Y Z<-+Z)"
+      ],
+      "best_fit_index": 31.0,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 38.2,
+      "cost_usd": 2.0079,
+      "turned": true,
+      "index_as_submitted": 23.45,
+      "scorer_version": "0.3.0"
+    },
+    {
+      "slug": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "No GPT-6.2 Luna exists; this is the newest Luna",
+      "repeat": 1,
+      "status": "scored",
+      "index": 22.64,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T04:03:13",
+      "log": "runs/2026-11-30/gpt-6-luna/run-01/logs/2026-12-01T09-03-14-00-00_benchy_KCnvuESiqR3C3npaQHtmny.eval",
+      "eval_status": "success",
+      "turns": 20,
+      "ended": "submitted",
+      "spend_seen_usd": 0.0386,
+      "tokens": {
+        "input": 867,
+        "output": 48966,
+        "reasoning": 43074,
+        "cache_read": 796682,
+        "cache_write": 68707
+      },
+      "explanation": "index 22.6 (geometry 33, silhouette 5, regions 17)",
+      "valid": true,
+      "components": {
+        "geometry": 0.33146200991691627,
+        "silhouette": 0.05156202442347707,
+        "regions": 0.16777574899066597,
+        "f1": 0.1902457973169021,
+        "iou": 0.20794168647271916,
+        "chamfer": 0.5961985459611274
+      },
+      "problems": [
+        "scored in a different orientation, which scores higher than the one submitted (X<--X Y<--Y Z<-+Z)"
+      ],
+      "best_fit_index": 37.69,
+      "files": [
+        "benchy.stl",
+        "model.scad"
+      ],
+      "minutes_taken": 8.9,
+      "cost_usd": 0.1418,
+      "turned": true,
+      "index_as_submitted": 21.33,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 22.65,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "model": "openai/gpt-6.1-terra",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "No GPT-6.2 Terra exists; this is the newest Terra",
+      "repeat": 1,
+      "status": "scored",
+      "index": 38.2,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T04:20:19",
+      "log": "runs/2026-11-30/gpt-6.1-terra/run-01/logs/2026-12-01T09-20-19-00-00_benchy_kLkd5y7eYojS66a84wyUjg.eval",
+      "eval_status": "success",
+      "turns": 28,
+      "ended": "submitted",
+      "spend_seen_usd": 0.4261,
+      "tokens": {
+        "input": 3389,
+        "output": 55434,
+        "reasoning": 46900,
+        "cache_read": 1236606,
+        "cache_write": 77809
+      },
+      "explanation": "index 38.2 (geometry 46, silhouette 19, regions 38)",
+      "valid": true,
+      "components": {
+        "geometry": 0.46223365476047223,
+        "silhouette": 0.19101944408401372,
+        "regions": 0.37569800367542594,
+        "f1": 0.3691615597591108,
+        "iou": 0.27225439707162535,
+        "chamfer": 0.7452850074506805
+      },
+      "problems": [],
+      "best_fit_index": 41.23,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 28.9,
+      "cost_usd": 0.4397,
+      "turned": false,
+      "index_as_submitted": 38.2,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 38.17,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "model": "openai/gpt-6.2-astra",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 48.77,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-11-30T22:10:45",
+      "log": "runs/2026-11-30/gpt-6.2-astra/run-01/logs/2026-12-01T03-10-47-00-00_benchy_fWqs4avwLddPg45oSWjQrr.eval",
+      "eval_status": "success",
+      "turns": 21,
+      "ended": "submitted",
+      "spend_seen_usd": 3.4207,
+      "tokens": {
+        "input": 1497,
+        "output": 63150,
+        "reasoning": 50655,
+        "cache_read": 923628,
+        "cache_write": 88498
+      },
+      "explanation": "index 48.8 (geometry 54, silhouette 41, regions 46)",
+      "valid": true,
+      "components": {
+        "geometry": 0.5378406418814533,
+        "silhouette": 0.4056822259644256,
+        "regions": 0.4589542558149832,
+        "f1": 0.4399873453036804,
+        "iou": 0.36156832167025044,
+        "chamfer": 0.8119662586704292
+      },
+      "problems": [],
+      "best_fit_index": 53.27,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 35.0,
+      "cost_usd": 3.7248,
+      "turned": false,
+      "index_as_submitted": 48.77,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 48.75,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "model": "openai/gpt-6.2-sol",
+      "provider": "openai",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 54.66,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T03:04:44",
+      "log": "runs/2026-11-30/gpt-6.2-sol/run-01/logs/2026-12-01T08-04-45-00-00_benchy_dH2xzzPdMiJZssjfs455db.eval",
+      "eval_status": "success",
+      "turns": 20,
+      "ended": "submitted",
+      "spend_seen_usd": 0.7368,
+      "tokens": {
+        "input": 3401,
+        "output": 51330,
+        "reasoning": 42758,
+        "cache_read": 752207,
+        "cache_write": 67988
+      },
+      "explanation": "index 54.7 (geometry 59, silhouette 46, regions 54)",
+      "valid": true,
+      "components": {
+        "geometry": 0.5853656438594362,
+        "silhouette": 0.45992391405625127,
+        "regions": 0.539704970448712,
+        "f1": 0.5426059329981653,
+        "iou": 0.3720986295417318,
+        "chamfer": 0.8413923690384116
+      },
+      "problems": [],
+      "best_fit_index": 55.18,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 19.8,
+      "cost_usd": 0.7368,
+      "turned": false,
+      "index_as_submitted": 54.66,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 54.67,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "grok-4.7",
+      "label": "Grok 4.7",
+      "model": "x-ai/grok-4.7",
+      "provider": "xai",
+      "effort": "xhigh",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 28.85,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-11-30T23:33:37",
+      "log": "runs/2026-11-30/grok-4.7/run-01/logs/2026-12-01T04-33-38-00-00_benchy_kCu2wyzrxbCixTNZ9r8Ub8.eval",
+      "eval_status": "success",
+      "turns": 26,
+      "ended": "submitted",
+      "spend_seen_usd": 2.0427,
+      "tokens": {
+        "input": 187468,
+        "output": 132486,
+        "reasoning": 113397,
+        "cache_read": 2066944,
+        "cache_write": 0
+      },
+      "explanation": "index 28.9 (geometry 36, silhouette 27, regions 18)",
+      "valid": true,
+      "components": {
+        "geometry": 0.3629476816645174,
+        "silhouette": 0.2653846309644047,
+        "regions": 0.17983013369229786,
+        "f1": 0.26549511874218823,
+        "iou": 0.2688732340291092,
+        "chamfer": 0.5544746922222549
+      },
+      "problems": [],
+      "best_fit_index": 27.06,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 31.1,
+      "cost_usd": 2.2033,
+      "index_history": [
+        {
+          "index": 26.86,
+          "scorer_version": "0.1.0"
+        },
+        {
+          "index": 28.83,
+          "scorer_version": "0.2.0"
+        }
+      ],
+      "turned": false,
+      "index_as_submitted": 28.85,
+      "scorer_version": "0.3.0"
+    },
+    {
+      "slug": "inkling-2-small",
+      "label": "Inkling 2 Small",
+      "model": "thinkingmachines/inkling-2-small",
+      "provider": "fireworks",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "Largest Inkling 2 listed; no first-party endpoint",
+      "repeat": 1,
+      "status": "scored",
+      "index": 33.33,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T01:19:08",
+      "log": "runs/2026-11-30/inkling-2-small/run-01/logs/2026-12-01T06-19-09-00-00_benchy_E2RBkjknAxoiJTuySXUFy3.eval",
+      "eval_status": "success",
+      "turns": 30,
+      "ended": "submitted",
+      "spend_seen_usd": 0.0752,
+      "tokens": {
+        "input": 64000,
+        "output": 39608,
+        "reasoning": 23560,
+        "cache_read": 674112,
+        "cache_write": 0
+      },
+      "explanation": "index 33.3 (geometry 41, silhouette 27, regions 25)",
+      "valid": true,
+      "components": {
+        "geometry": 0.40826872161916405,
+        "silhouette": 0.2736837329233471,
+        "regions": 0.24820788028336072,
+        "f1": 0.2757490536284781,
+        "iou": 0.2599697391353901,
+        "chamfer": 0.689087372093624
+      },
+      "problems": [],
+      "best_fit_index": 36.84,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 29.0,
+      "cost_usd": 0.079,
+      "turned": false,
+      "index_as_submitted": 33.33,
+      "scorer_version": "0.3.0"
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "moonshotai/mxfp4",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "",
+      "repeat": 1,
+      "status": "scored",
+      "index": 27.4,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T00:05:03",
+      "log": "runs/2026-11-30/kimi-k3.1-pro/run-01/logs/2026-12-01T05-05-04-00-00_benchy_GvqDaivpcFwQBsK2M99pyG.eval",
+      "eval_status": "success",
+      "turns": 17,
+      "ended": "submitted",
+      "spend_seen_usd": 0.481,
+      "tokens": {
+        "input": 70908,
+        "output": 30149,
+        "reasoning": 21954,
+        "cache_read": 363685,
+        "cache_write": 0
+      },
+      "explanation": "index 27.4 (geometry 37, silhouette 20, regions 16)",
+      "valid": true,
+      "components": {
+        "geometry": 0.3698907072202164,
+        "silhouette": 0.2006831266140105,
+        "regions": 0.1631158274816889,
+        "f1": 0.19641328331319952,
+        "iou": 0.2589533769214935,
+        "chamfer": 0.654305461425956
+      },
+      "problems": [],
+      "best_fit_index": 30.35,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 28.3,
+      "cost_usd": 0.516,
+      "turned": false,
+      "index_as_submitted": 27.4,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 27.38,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    },
+    {
+      "slug": "muse-wonder",
+      "label": "Muse Wonder",
+      "model": "meta/muse-wonder",
+      "provider": "meta",
+      "effort": "max",
+      "vision": true,
+      "max_output": 128000,
+      "note": "Most capable Muse model listed",
+      "repeat": 1,
+      "status": "scored",
+      "index": 39.6,
+      "task_version": "0.1.0",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-11-30T23:19:45",
+      "log": "runs/2026-11-30/muse-wonder/run-01/logs/2026-12-01T04-19-45-00-00_benchy_egtryNevJ9kDppAUWKCwSz.eval",
+      "eval_status": "success",
+      "turns": 19,
+      "ended": "submitted",
+      "spend_seen_usd": 1.1909,
+      "tokens": {
+        "input": 68772,
+        "output": 54888,
+        "reasoning": 43827,
+        "cache_read": 555036,
+        "cache_write": 0
+      },
+      "explanation": "index 39.6 (geometry 43, silhouette 40, regions 33)",
+      "valid": true,
+      "components": {
+        "geometry": 0.4329225241150894,
+        "silhouette": 0.4024345453676968,
+        "regions": 0.3301115014249547,
+        "f1": 0.3068318129109018,
+        "iou": 0.2723623767877654,
+        "chamfer": 0.719573382646601
+      },
+      "problems": [],
+      "best_fit_index": 44.68,
+      "files": [
+        "benchy.stl",
+        "model.py"
+      ],
+      "minutes_taken": 13.7,
+      "cost_usd": 1.4839,
+      "turned": false,
+      "index_as_submitted": 39.6,
+      "scorer_version": "0.3.0",
+      "index_history": [
+        {
+          "index": 39.58,
+          "scorer_version": "0.2.0"
+        }
+      ]
+    }
+  ]
+}

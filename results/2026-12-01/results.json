@@ -1,0 +1,74 @@
+{
+  "edition": "2026-12-01",
+  "models": [
+    {
+      "slug": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro (0813)",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider": "together",
+      "effort": "max",
+      "vision": false,
+      "note": "Text-only model: no rendered images; served by Together",
+      "runs": 1,
+      "index": 0.0,
+      "index_std": null,
+      "index_min": 0.0,
+      "index_max": 0.0,
+      "indices": [
+        0.0
+      ],
+      "delivered": 0,
+      "turned": 0,
+      "components": {
+        "geometry": 0.0,
+        "silhouette": 0.0,
+        "regions": 0.0
+      },
+      "turns": 30.0,
+      "cost_usd": 0.4723,
+      "cost_total_usd": 0.4723,
+      "minutes": 9.2,
+      "representative_run": 1
+    }
+  ],
+  "episodes": [
+    {
+      "slug": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro (0813)",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider": "together",
+      "effort": "max",
+      "vision": false,
+      "max_output": 128000,
+      "note": "Text-only model: no rendered images; served by Together",
+      "repeat": 1,
+      "status": "scored",
+      "index": 0.0,
+      "task_version": "0.2.0",
+      "task_version_note": "The Inspect log says task version 0.1.0: this run was made on the fixed sandbox just before the version constant was bumped.",
+      "max_turns": 30,
+      "minutes": 150,
+      "spend_cap_usd": 10.0,
+      "credit_limited": false,
+      "sandbox": "modal",
+      "started": "2026-12-01T11:56:47",
+      "log": "runs/2026-12-01/deepseek-v4-pro/run-01/logs/2026-12-01T16-56-49-00-00_benchy_nKH7yQFCDSbVFbWBZz27m7.eval",
+      "eval_status": "success",
+      "turns": 30,
+      "ended": "turn budget used",
+      "spend_seen_usd": 0.3427,
+      "tokens": {
+        "input": 69633,
+        "output": 65781,
+        "reasoning": 54115,
+        "cache_read": 921869,
+        "cache_write": 0
+      },
+      "explanation": "No mesh was left at /home/agent/out/benchy.stl.",
+      "valid": false,
+      "files": [],
+      "minutes_taken": 9.2,
+      "cost_usd": 0.4723
+    }
+  ]
+}

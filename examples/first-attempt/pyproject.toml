@@ -1,0 +1,18 @@
+[project]
+name = "benchy"
+version = "0.1.0"
+description = "A 3DBenchy-style boat modelled from memory in build123d"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "build123d",
+    "manifold3d>=3.5.5",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "numpy",
+    "pillow>=13.0.0",
+    "pyvista",
+    "rtree>=1.4.1",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+    "trimesh>=5.2.2",
+]

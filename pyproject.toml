@@ -1,0 +1,76 @@
+[project]
+name = "benchy-bench"
+version = "0.2.0"
+description = "Can a model build a 3DBenchy in CAD, from memory? An open eval."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+keywords = ["benchmark", "evaluation", "llm", "cad", "3dbenchy", "inspect-ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # Harness and model access (models are reached through OpenRouter,
+    # which speaks the OpenAI API).
+    "inspect-ai",
+    "openai",
+    "httpx",
+    "python-dotenv",
+    # Sandbox. inspect-sandboxes 0.6 needs the 1.5 Modal client and the
+    # 1.x Daytona client to import at all; lift these pins together with
+    # it.
+    "inspect-sandboxes>=0.6.1",
+    "modal>=1.5,<1.6",
+    "daytona<2",
+    # Scoring and rendering, which run on the host.
+    "numpy",
+    "scipy",
+    "trimesh",
+    "manifold3d",
+    "shapely",
+    "networkx",
+    "rtree",
+    "pyvista",
+    "pillow",
+    "matplotlib",
+    "pyyaml",
+]
+
+[project.scripts]
+benchy-bench = "benchy_bench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/samkorn/benchy-bench"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["benchy_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+# Model-written code under runs/ and the stand-alone example are kept as
+# they were made.
+extend-exclude = ["runs", "examples"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: import order, D: a docstring on every
+# module, class and function, B: likely bugs, UP: outdated syntax.
+# Quote style is deliberately not linted: see CONTRIBUTING.md.
+select = ["E", "W", "F", "I", "D", "B", "UP"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

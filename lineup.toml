@@ -1,0 +1,148 @@
+# The models under test, in the order they run.
+#
+# Each [[model]] table is one model:
+#
+#   slug        folder name under runs/ (lower-case, no spaces)
+#   label       name shown on the leaderboard
+#   model       OpenRouter model id (https://openrouter.ai/models)
+#   provider    OpenRouter provider tag to pin, with fallbacks off; the
+#               model's page on OpenRouter lists its providers
+#   effort      reasoning effort to ask for: the highest the model offers
+#   vision      false for a text-only model (default true)
+#   max_output  cap on output tokens per response (default 128000)
+#   note        anything a reader of the results should know (optional)
+#
+# House rules for this lineup: pin the lab's own endpoint where it has
+# one, and ask for the highest reasoning effort OpenRouter lists for the
+# model. Catalogue read on 2026-11-30.
+#
+# To test other models, copy this file, edit it, and pass it with
+#   uv run benchy-bench run --lineup my-lineup.toml
+
+[[model]]
+slug = "claude-fable-5.2"
+label = "Claude Fable 5.2"
+model = "anthropic/claude-fable-5.2"
+provider = "anthropic"
+effort = "max"
+
+[[model]]
+slug = "gpt-6.2-astra"
+label = "GPT-6.2 Astra"
+model = "openai/gpt-6.2-astra"
+provider = "openai"
+effort = "max"
+
+[[model]]
+slug = "gemini-4-neon"
+label = "Gemini 4 Neon"
+model = "google/gemini-4-neon"
+provider = "google-vertex/global"
+effort = "xhigh"
+
+[[model]]
+slug = "muse-wonder"
+label = "Muse Wonder"
+model = "meta/muse-wonder"
+provider = "meta"
+effort = "max"
+note = "Most capable Muse model listed"
+
+[[model]]
+slug = "grok-4.7"
+label = "Grok 4.7"
+model = "x-ai/grok-4.7"
+provider = "xai"
+effort = "xhigh"
+
+[[model]]
+slug = "kimi-k3.1-pro"
+label = "Kimi K3.1 Pro"
+model = "moonshotai/kimi-k3.1-pro"
+provider = "moonshotai/mxfp4"
+effort = "max"
+
+[[model]]
+slug = "deepseek-v4-pro"
+label = "DeepSeek V4 Pro (0813)"
+model = "deepseek/deepseek-v4-pro-0813"
+provider = "together"
+effort = "max"
+vision = false
+note = "Text-only model: no rendered images; served by Together"
+
+[[model]]
+slug = "glm-5.3"
+label = "GLM 5.3"
+model = "z-ai/glm-5.3"
+provider = "z-ai/fp8"
+effort = "max"
+vision = false
+note = "Text-only model: no rendered images"
+
+[[model]]
+slug = "inkling-2-small"
+label = "Inkling 2 Small"
+model = "thinkingmachines/inkling-2-small"
+provider = "fireworks"
+effort = "max"
+note = "Largest Inkling 2 listed; no first-party endpoint"
+
+[[model]]
+slug = "gemini-4-carbon"
+label = "Gemini 4 Carbon"
+model = "google/gemini-4-carbon"
+provider = "google-vertex/global"
+effort = "high"
+note = "Highest effort offered is high"
+
+[[model]]
+slug = "claude-opus-5.5"
+label = "Claude Opus 5.5"
+model = "anthropic/claude-opus-5.5"
+provider = "anthropic"
+effort = "max"
+
+[[model]]
+slug = "gpt-6.2-sol"
+label = "GPT-6.2 Sol"
+model = "openai/gpt-6.2-sol"
+provider = "openai"
+effort = "max"
+
+[[model]]
+slug = "gemini-4-hydrogen"
+label = "Gemini 4 Hydrogen"
+model = "google/gemini-4-hydrogen"
+provider = "google-vertex/global"
+effort = "xhigh"
+
+[[model]]
+slug = "claude-sonnet-5.5"
+label = "Claude Sonnet 5.5"
+model = "anthropic/claude-sonnet-5.5"
+provider = "anthropic"
+effort = "max"
+
+[[model]]
+slug = "gpt-6-luna"
+label = "GPT-6 Luna"
+model = "openai/gpt-6-luna"
+provider = "openai"
+effort = "max"
+note = "No GPT-6.2 Luna exists; this is the newest Luna"
+
+[[model]]
+slug = "claude-haiku-5.5"
+label = "Claude Haiku 5.5"
+model = "anthropic/claude-haiku-5.5"
+provider = "anthropic"
+effort = "max"
+
+[[model]]
+slug = "gpt-6.1-terra"
+label = "GPT-6.1 Terra"
+model = "openai/gpt-6.1-terra"
+provider = "openai"
+effort = "max"
+note = "No GPT-6.2 Terra exists; this is the newest Terra"
